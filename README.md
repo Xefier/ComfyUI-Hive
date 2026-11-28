@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.67.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.68.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -130,7 +130,7 @@ miner says so and waits, as it does when there is no such drive.
   from it, so each Generate adds the next part). Each browser keeps its own; the timeline's composer and the frame dialog keep
   Generate alone.
 - **The swipe viewer:** an output opened large swipes left for a thumbs down (Undo brings it back), right for a thumbs up, up
-  for a sheet with the request's details and links, down to close, a double tap for full screen on a phone, the sides to step.
+  for a sheet with the request's details and links, down to close, a double tap for full screen on a phone, the sides to step. **Separate sound**, among a video's links, makes its sound into a WAV of its own.
   **Compact** (or H) gives a PC the phone's layout, with the rest in **More**; **Show all** undoes it. **Rate**, beside the chat's filters and in Outputs, goes through what is new, then everything unrated, and has **Compare to favorite** (or V): the file starred last, beside the one rated. At the end of a pile of
   attempts (Edit image's, a gap made with Repeat) **Try again?** is a card of its own, answered by a thumbs up (another attempt, with
   a new seed) or a thumbs down (no); a thumbs down on every attempt no longer makes another by itself.
@@ -859,8 +859,8 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
 - **Lips and sound tracks:** a **Lips** track sits above the video track, and sound tracks can be added (+ under the last) and
   deleted (the trash beside a name, once confirmed; Undo brings it back). Alt and dragging across an empty stretch of a sound
   track or the Lips track (or **Make a sound here**, **Make a lip-sync here** in the menu) makes an unfinished clip, set up in a
-  box on the clip: a sound is made by a sound model for the picture over its time, a lip-sync by a lip-sync model from the
-  picture there and the sound tracks mixed, and a lip-sync shows instead of the video under it in the viewer and the export.
+  box on the clip: a sound is made by a sound model for the picture over its time (a pencil on the clip opens its box; picking the clip doesn't, so a finger can trim it), a lip-sync by a lip-sync model from the
+  picture there and the sound tracks mixed, with no box at all (its lips button, **Lip-sync it**, a double click, remade with **Lip-sync it again**), and a lip-sync shows instead of the video under it in the viewer and the export. A sound clip's menu has **Lip-sync to it**.
 - **Media and Selected:** Media has the chat's mark chips, a green dot on new files, ratings on its tiles, tiles in the shape of
   their pictures, a **+** in each tab (New video, New image, New sound), the requests being made, and **Find in media** in a clip's
   menu. A click on a tile shows the file in the **Selected** panel, with the swipe viewer, its links (**Put at playhead**, **Put
@@ -886,7 +886,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
 - **On a phone:** the timeline editor has a layout of its own: the picture over the timeline, whose playhead stays in the
   middle while a finger drags the clips under it, a bar under them of what can be done with what is picked, and the other
   panels as sheets that come up over part of the screen. A tap picks a clip, which then has handles to trim it; holding
-  a clip picks it up to move it, and holding and letting go calls up a menu of what Ctrl, Shift, Alt or a double click do.
+  a clip picks it up to move it, and holding and letting go calls up a menu of what Ctrl, Shift, Alt or a double click do. A handle between the picture and the timeline sizes the two (all the way up or down gives one the whole room); what the editor says floats over the bottom of the timeline for a few seconds. A double tap on the picture shows it full screen, where a swipe moves the playhead.
   Where a picture goes into a box (the start and end frames, a LoRA's picture), a finger held there brings up the phone's own Paste.
 - **Sizes and frame rates:** a project's size and frames a second are set when it is made (the chat's sizes, or
   matched to a picture or video), with the models that can't make that size named, and the nearest size the ticked
