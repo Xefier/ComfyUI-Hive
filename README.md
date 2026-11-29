@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.68.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.69.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -273,7 +273,7 @@ miner says so and waits, as it does when there is no such drive.
 - **The end frame:** a model that can end a video on a given picture (Wan 2.2 14B, LTX-2.5 and MiniMax H3) has the task
   *First and last frame*, with an end frame beside the start frame: side by side where there is room, the start on the
   left, one over the other on a phone. In *Image to video* on such a model a **+ End frame** box switches to it. The
-  end frame may be left out (the video then ends where the model takes it) and does what the start frame does: drop,
+  end frame may be left out (the video then ends where the model takes it), and in *First and last frame* the start frame may be left out instead (its box says optional: the video is made up to the end frame; not both, nor in a row), and it does what the start frame does: drop,
   paste, choose a file or take a photo, **Remove**, kept in the chat on the rig, back with **Use again**, and **Use as
   end frame** under an image of the chat. An image dropped on its box goes there, anywhere else to the start frame; a
   pasted one goes to the box last clicked or filled. **Swap with start** swaps the two, and the end frame's size says
