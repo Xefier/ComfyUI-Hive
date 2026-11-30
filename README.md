@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.70.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.71.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -294,7 +294,7 @@ miner says so and waits, as it does when there is no such drive.
   internet), and a soft edge that blends it in. Only the masked part changes; the rest stays to the pixel. The mask is
   sent with the request and **Use again** brings it back with the image.
 - **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
-  under the task buttons: each slot is a file, picked from a pop-up over its row (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
+  under the task buttons: each slot is a file, picked from a pop-up over its row (a screen of its own on a phone, with Cancel and Use) (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
   that are used at either side of 0; the picker can be resized by its corner grip, and a LoRA whose picture is a video plays it under the pointer; double-click it to go back to 1) or typed (-10 to 10); a slot left on "none"
   isn't used. They are added on top of what the model's workflow already applies, the Wan 2.2 14B speed-up LoRAs
   included. Wan 2.2 14B is two models, a high-noise and a low-noise one, and every LoRA goes to both: a LoRA that comes
@@ -778,7 +778,7 @@ of the chat with its own video; the one it was made from stays as it is.
 
 **Add sound** under a video makes a sound for it with a model that follows what moves in the picture: MMAudio (the
 one picked first: small and quick) or HunyuanVideo-Foley (cleaner, slower). Words are optional and steer it
-("footsteps on gravel", "rain"). They make effects and ambience, not speech. Both are listed under Models with the
+("footsteps on gravel", "rain"). They make effects and ambience, not speech. With no video at all (**Sound from words**, 0.1 to 60 seconds) they make a sound from the words alone; on the timeline the box of a sound to make has **From**, the picture and the words or the words alone. Both are listed under Models with the
 others and are downloaded there; clicking one doesn't pick it for the composer.
 
 - **The video stays as it is.** Each sound is a file of its own (FLAC), listed under the video as **Sound: 1 · 2 ·
@@ -860,7 +860,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   deleted (the trash beside a name, once confirmed; Undo brings it back). Alt and dragging across an empty stretch of a sound
   track or the Lips track (or **Make a sound here**, **Make a lip-sync here** in the menu) makes an unfinished clip, set up in a
   box on the clip: a sound is made by a sound model for the picture over its time (a pencil on the clip opens its box; picking the clip doesn't, so a finger can trim it), a lip-sync by a lip-sync model from the
-  picture there and the sound tracks mixed, with no box at all (its lips button, **Lip-sync it**, a double click, remade with **Lip-sync it again**), and a lip-sync shows instead of the video under it in the viewer and the export. A sound clip's menu has **Lip-sync to it**.
+  picture there and the sound tracks mixed, with no box at all (its lips button, **Lip-sync it**, a double click, remade with **Lip-sync it again**), and a lip-sync shows instead of the video under it in the viewer and the export. A sound clip's menu has **Lip-sync to it**, and with several sound clips picked it lip-syncs to every one of them.
 - **Media and Selected:** Media has the chat's mark chips, a green dot on new files, ratings on its tiles, tiles in the shape of
   their pictures, a **+** in each tab (New video, New image, New sound), the requests being made, and **Find in media** in a clip's
   menu. A click on a tile shows the file in the **Selected** panel, with the swipe viewer, its links (**Put at playhead**, **Put
@@ -879,7 +879,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   the Inspector): a sound or lip-sync opens its box with what it was made with and the new one takes its place once done; a
   video clip becomes a gap set up as it was made, with **Put the old clip back**. A sound or lip-sync being made says how far
   it is on the clip and has **Cancel**. The Viewer's **Play the picked**, beside Loop, plays only the picked clips' stretch.
-- **Stitch and Unstitch:** **Stitch** makes the picked clips of the video track one clip, a video of them as they are there
+- **Stitch and Unstitch:** **Stitch** on sound clips alone makes one sound of them as they are heard (a WAV on the rig), put on the highest of their tracks; **Unstitch** gives them back. On video clips, **Stitch** makes the picked clips of the video track one clip, a video of them as they are there
   with their sounds, made in the project's chat as an export is and put in their place once made (one Undo step).
   **Unstitch** takes a stitched video apart again, into the clips and sounds stitched here as they were, or into the videos
   of a row Continue stitched in the chat.
