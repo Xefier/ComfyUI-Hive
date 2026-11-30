@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.71.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.72.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -237,8 +237,8 @@ miner says so and waits, as it does when there is no such drive.
   Docker container (unless `allow_docker=1`). If there is one, the request is refused with what was found and nothing
   starts. This holds for the Claude Code tools too. The page shows a warning above the chat and turns Generate off
   within about ten seconds of one being found.
-- **Chats:** the requests are kept in chats, listed in the side under **Chats**, which folds its list away with the
-  arrow beside it (and so does **Timelines** below it, the timeline projects). **New chat** starts one; it is named after its
+- **Chats:** the requests are kept in chats, listed in the side under **Chats**, below the timeline projects, which folds its list away with the
+  arrow beside it (and so does **Timelines**, above it, the timeline projects). **New chat** starts one; it is named after its
   first prompt until you **Rename** it (the pencil beside its name). A card's Rename, Archive (an eye crossed out) and
   Delete (a trash can) are icons on its own row: on the card pointed at, the open one, and always on a phone. Click a chat to open it; which chat is open is each browser's own, so a PC and
   a phone can be in different chats of the same rig. **Archive** takes a chat off the list without removing anything
@@ -806,7 +806,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
 
 - **A project** is a saved list of clips with their trims and positions, of one size and frame rate. Nothing changes
   an output: the export is a new one, in the project's own chat, that can be played, continued and given sound like any
-  other. A project's chat is listed under **Timelines**, below the chats, and opens its timeline.
+  other. A project's chat is listed under **Timelines**, above the chats, and opens its timeline.
 - **Edit in timeline**, under every video of the chat and of Outputs, opens that video's own project (made the first
   time). A stitched video comes as the videos it was made of, each a clip placed as it is in the stitched one: to
   trim them, fade them into each other or put others between, and export the row again. The stitched video stays.
@@ -879,6 +879,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   the Inspector): a sound or lip-sync opens its box with what it was made with and the new one takes its place once done; a
   video clip becomes a gap set up as it was made, with **Put the old clip back**. A sound or lip-sync being made says how far
   it is on the clip and has **Cancel**. The Viewer's **Play the picked**, beside Loop, plays only the picked clips' stretch.
+- **Continue on the timeline:** a video clip's **Continue** (the bar after Split, the phone's bar, the clip's menu) puts a gap right after it, as long as it and set up as it was made with a new seed, starting on its last frame, and moves later clips to make room.
 - **Stitch and Unstitch:** **Stitch** on sound clips alone makes one sound of them as they are heard (a WAV on the rig), put on the highest of their tracks; **Unstitch** gives them back. On video clips, **Stitch** makes the picked clips of the video track one clip, a video of them as they are there
   with their sounds, made in the project's chat as an export is and put in their place once made (one Undo step).
   **Unstitch** takes a stitched video apart again, into the clips and sounds stitched here as they were, or into the videos
