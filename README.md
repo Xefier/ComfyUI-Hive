@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.75.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.76.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -407,7 +407,7 @@ miner says so and waits, as it does when there is no such drive.
     become further trigger prompts of the LoRA, "Example 1", "Example 2" and so on, after its own, which is then
     called "Trigger words"; **Get its example prompts** under **LoRAs** does the same for one made earlier. Each example keeps the picture it
     made, shown small beside it under **LoRAs** (a click shows it large) and in the chat's list; the pictures stay on
-    the site and are loaded from there. A LoRA whose file there is a zip (the Diffusers format) can be downloaded too: the one `.safetensors` inside is taken out under the zip's name, and a zip of several, or of only a `.bin`, is refused with what it holds. The search needs no
+    the site and are loaded from there. A LoRA whose file there is a zip (the Diffusers format) can be downloaded too: the one `.safetensors` inside is taken out under the zip's name, a zip that holds a high-noise and a low-noise file, for a model whose LoRAs come in two halves, has both taken out and made the one LoRA's high and low halves, and any other zip of several, or of only a `.bin`, is refused with what it holds. The search needs no
     account; a download needs a Civitai API key (made on the site under Account settings, API keys), which an admin
     gives in that window and which is kept in the data folder as `civitai_key` (or `CIVITAI_TOKEN` in the
     environment). Versions in early access, and files that aren't `.safetensors`, can't be downloaded. The rig or
