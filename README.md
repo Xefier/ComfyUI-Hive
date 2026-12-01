@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.73.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.74.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -876,7 +876,9 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   **Delete** (its tile, its menu, Selected, the viewer) deletes a sound or image file of yours after asking, for good; not one a clip uses.
   An image of Media goes into the composer's Start or End frame: dropped on it, copied and pasted into it, or **Use as start frame** /
   **Use as end frame** in its tile's menu.
-- **Sound tracks as voices:** the microphone beside a track's name (or **Set up…**) makes it a voice: a name, a speaking model and its voice, after which its clips only ask for what is said. The Voice list starts with **This track**, what was made on it already, to go on in the voice of one it liked; a voice shorter than the model takes (5 seconds) can't be picked. **Trim…** under a sound of Media (or in its tile's menu) keeps only a part of it for the project, as a clip and as a voice. Chatterbox Turbo's sounds and moods are buttons under its words. A new sound clip has **Remove noise** on.
+- **Video to video on the timeline:** **Video to video** in the bar (a clip's menu, **Restyle** on a phone) makes the picked video clips over with Wan 2.2 14B Fun Control, each a gap that follows what the clip showed (a long clip is cut into 5-second pieces first, when asked), with one picture in the start frame's box as the look of them all. **Ctrl+A** picks every clip of a track. **Split…** (Shift+S) cuts the picked clips every so many seconds. Every button of the bar has an icon and a key; the **i** beside the eye (Alt+K) shows the keys.
+- **Show in Explorer:** Media's bar and a tile's menu show the picked file in Windows Explorer, offered only to the browser on the rig's own PC.
+- **Sound tracks as voices:** the microphone beside a track's name (or **Set up…**) makes it a voice: a name, a speaking model and its voice, after which its clips only ask for what is said. The Voice list starts with **This track**, what was made on it already, to go on in the voice of one it liked; a voice shorter than the model takes (5 seconds) can't be picked. **Trim…** under a sound of Media (or in its tile's menu) keeps only a part of it for the project, as a clip and as a voice. Chatterbox Turbo's sounds and moods are buttons under its words. A sound a model made has **Remove noise** on from the start; a file of yours, a video's own sound and a download come on as they are, and its tick in the Inspector is set on every sound picked.
 - **Repeat in a gap:** a gap sent with Repeat over 1 has its videos picked from: **Pick one…** rates them in the swipe viewer and
   the one liked goes in. A gap with attempts to pick from has a **Rate** button on its clip, which opens them in the swipe viewer (attempts already marked are skipped). **Match colours** works on a still of the video track too.
 - **Viewer:** **Loop**, and a **Quality** for how sharp the preview is (Low 640, Standard 960, High 1920 or Full), made by the
