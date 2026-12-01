@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.72.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.73.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -293,6 +293,12 @@ miner says so and waits, as it does when there is no such drive.
   **Smart select**, which picks out the thing clicked (Segment Anything, run in the browser and fetched once from the
   internet), and a soft edge that blends it in. Only the masked part changes; the rest stays to the pixel. The mask is
   sent with the request and **Use again** brings it back with the image.
+  **Change…** (Edit image's dialog) has **Mask…** under the picture too, and the last mask used on a picture is kept in this browser and comes back on it.
+- **Video to video:** **Video to video** under a video in the chat (a brush icon on a phone), or a video file dropped or chosen, goes into the
+  composer's **Video to follow** box, beside an optional start frame, for **Wan 2.2 14B Fun Control**: the video's motion is followed frame by frame
+  (its depth, edges or people's poses, by **Follows**) in the look of the prompt. **Use its first frame** takes the video's first frame as the start
+  frame to change into the look wanted with **Change…**; **Match aspect ratio** and **Use again** work as for other starts. The rig takes the video at
+  16 fps, cut to the size and length asked. It takes Wan 2.2 14B's LoRAs.
 - **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
   under the task buttons: each slot is a file, picked from a pop-up over its row (a screen of its own on a phone, with Cancel and Use) (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
   that are used at either side of 0; the picker can be resized by its corner grip, and a LoRA whose picture is a video plays it under the pointer; double-click it to go back to 1) or typed (-10 to 10); a slot left on "none"
