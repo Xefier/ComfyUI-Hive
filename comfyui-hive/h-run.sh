@@ -353,28 +353,47 @@ page_running() {
     [[ -f $CH_RUN_DIR/page.pid ]] && kill -0 "$(< "$CH_RUN_DIR/page.pid")" 2>/dev/null
 }
 
+# The version of the hive's program at a hub's address, or nothing when nothing answers there
+hub_version() {
+    curl -fs --max-time 5 "http://$1/api/hello" | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p'
+}
+
+# The address the hub was last found at by the page: the hub heard on the LAN that showed it has the hive's key
+# (page.py, follow_hub). Used when hub= doesn't answer, so a hub whose PC got another address is followed there.
+found_hub() {
+    head -c 100 "$CH_PAGE_DATA/hub" 2>/dev/null | tr -cd '0-9A-Za-z.:-'
+}
+
 # With hub= set: fetches the hub's worker program when the rig has none or the hub's is another version, and stops the
 # page so it starts again as that one. Not while a request is being made: that request would be lost. A hub that
 # can't be reached changes nothing, so the rig keeps working with what it has (the program of this folder at first).
 fetch_worker() {
     [[ -n $CH_HUB ]] || return 0
-    local version fresh="$CH_WORKER.new"
-    version=$(curl -fs --max-time 5 "http://$CH_HUB/api/hello" | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p')
+    local version fresh="$CH_WORKER.new" hub=$CH_HUB found
+    version=$(hub_version "$hub")
+    if [[ -z $version ]]; then
+        found=$(found_hub)
+        [[ -n $found && $found != "$hub" ]] && hub=$found && version=$(hub_version "$hub")
+    fi
     [[ -n $version ]] || return 0
     [[ -f $CH_WORKER/page.py && $(cat "$CH_WORKER/VERSION" 2>/dev/null) == "$version" ]] && return 0
     grep -q '"generating": *true' "$CH_RUN_DIR/page.json" 2>/dev/null && page_running && return 0
     rm -rf "$fresh"
     mkdir -p "$fresh"
-    if curl -fs --max-time 120 "http://$CH_HUB/worker.tar.gz" | tar -xz --no-same-owner -C "$fresh" 2>> "$LOG_FILE" \
+    if curl -fs --max-time 120 "http://$hub/worker.tar.gz" | tar -xz --no-same-owner -C "$fresh" 2>> "$LOG_FILE" \
             && [[ -f $fresh/worker/page.py ]]; then
         # The hub's word for the version, so the same one isn't fetched again
         echo "$version" > "$fresh/worker/VERSION"
         rm -rf "$CH_WORKER"
         mv "$fresh/worker" "$CH_WORKER"
-        log "Worker program $version fetched from the hub at $CH_HUB"
+        if [[ $hub == "$CH_HUB" ]]; then
+            log "Worker program $version fetched from the hub at $hub"
+        else
+            log "Worker program $version fetched from the hub at $hub, where it is now: hub= says $CH_HUB"
+        fi
         page_running && kill "$(< "$CH_RUN_DIR/page.pid")" 2>/dev/null
     else
-        log "Could not fetch the worker program from the hub at $CH_HUB"
+        log "Could not fetch the worker program from the hub at $hub"
     fi
     rm -rf "$fresh"
 }
@@ -383,10 +402,12 @@ fetch_worker() {
 start_page() {
     fetch_worker
     page_running && return 0
-    local address name program=$CH_DIR version=(--version "$CUSTOM_VERSION") peers=$CH_PEERS
+    local address name program=$CH_DIR version=(--version "$CUSTOM_VERSION") peers=$CH_PEERS found
     if [[ -n $CH_HUB ]]; then
         # The hub finds the rig by being named among its peers; the fetched program says its own version
         peers=${peers:+$peers,}$CH_HUB
+        found=$(found_hub)
+        [[ -n $found && $found != "$CH_HUB" ]] && peers=$peers,$found
         [[ -f $CH_WORKER/page.py ]] && { program=$CH_WORKER; version=(); }
     fi
     address=$(ch_lan_address)

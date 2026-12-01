@@ -31,7 +31,7 @@ download it (a GitHub release), then make a flight sheet with miner **Custom**:
 | `reset_oc` | `0` | `1` resets clock locks and power limits to default at start |
 | `allow_docker` | `0` | `1` starts even with Docker containers running |
 | `peers` | none | Other rigs of this miner that aren't found by themselves (another subnet): comma-separated addresses, e.g. `10.0.2.15,10.0.2.16` |
-| `hub` | none | The hub this rig works for (xefier-comfyui on a PC or server of the LAN): its address, with `:port` if not 8189, e.g. `192.168.1.10`. The rig then fetches the worker program from the hub and keeps it at the hub's version, and the hub hands it requests. With `allow=` set, the hub's address must be in it. Without a reachable hub the rig runs the program of this miner as before |
+| `hub` | none | The hub this rig works for (xefier-comfyui on a PC or server of the LAN): its address, with `:port` if not 8189, e.g. `192.168.1.10`. The rig then fetches the worker program from the hub and keeps it at the hub's version, and the hub hands it requests. With `allow=` set, the hub's address must be in it. Without a reachable hub the rig runs the program of this miner as before. Should the hub's PC get another address, a rig that has the hive's key (a hub with accounts) follows it there by itself while this address doesn't answer: the hub it hears on the LAN that shows it has the key. Change `hub=` all the same, or give the hub's PC a fixed address |
 
 **Everything goes on the DOCKER drive**, `/var/lib/docker/comfyui-hive`: ComfyUI and its Python (about 8 GB), the
 models (17 to 64 GB each), your own LoRAs (in `models/loras`, beside the ones the models bring) and what is made. If no drive is mounted at `/var/lib/docker` the miner waits and says so,
@@ -1106,6 +1106,11 @@ For `hub=` (v0.19), the part of `h-run.sh` that fetches the worker program, run 
 fetched when the rig has none, left alone at the hub's version, not replaced while a request is being made, replaced
 when idle, and kept when the hub can't be reached. Not run: on a rig, and the page started from the fetched program
 there.
+
+For a hub that moved, a throwaway hub and two workers on a PC and the fetch run in Git Bash: a worker with the hive's
+key writes the hub's address to its page data and says so, an open one writes nothing, and with `hub=` naming an
+address where nothing answers the program is fetched from the address written (said in the log), while a `hub=` that
+answers is used as before. Not run: on a rig, or with a hub that really changed its address.
 
 For the progress bar, the page run on a PC against a stand-in for ComfyUI that plays a load, two passes of 4 steps
 with a pause between them, and an end: the first request of a kind fills by its steps and says so; the next one like
