@@ -408,7 +408,11 @@ start_page() {
         peers=${peers:+$peers,}$CH_HUB
         found=$(found_hub)
         [[ -n $found && $found != "$CH_HUB" ]] && peers=$peers,$found
-        [[ -f $CH_WORKER/page.py ]] && { program=$CH_WORKER; version=(); }
+        # Not one fetched before a program could find a moved hub, while hub= doesn't answer: this miner's own one
+        # finds it (page.py, follow_hub), and fetch_worker then fetches the hub's program from there
+        if [[ -f $CH_WORKER/page.py ]] && { grep -q "def follow_hub" "$CH_WORKER/page.py" || [[ -n $(hub_version "$CH_HUB") ]]; }; then
+            program=$CH_WORKER; version=()
+        fi
     fi
     address=$(ch_lan_address)
     # What the other rigs' pages call this one: the worker's name in Hive
