@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.76.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.77.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -131,7 +131,7 @@ miner says so and waits, as it does when there is no such drive.
   Generate alone.
 - **The swipe viewer:** an output opened large swipes left for a thumbs down (Undo brings it back), right for a thumbs up, up
   for a sheet with the request's details and links, down to close, a double tap for full screen on a phone, the sides to step. **Separate sound**, among a video's links, makes its sound into a WAV of its own.
-  **Compact** (or H) gives a PC the phone's layout, with the rest in **More**; **Show all** undoes it. **Rate**, beside the chat's filters and in Outputs, goes through what is new, then everything unrated, and has **Compare to favorite** (or V): the file starred last, beside the one rated. At the end of a pile of
+  **Compact** (or H) gives a PC the phone's layout, with the rest in **More**; **Show all** undoes it. **Rate**, beside the chat's filters and in Outputs, goes through what is new, then everything unrated, and has **Compare to favorite** (or V): the file starred last, beside the one rated. Edit image's attempts have **Compare to original** (or V) in the same place: the picture they were made from, tagged Original, beside the attempt and staying there from one attempt to the next. At the end of a pile of
   attempts (Edit image's, a gap made with Repeat) **Try again?** is a card of its own, answered by a thumbs up (another attempt, with
   a new seed) or a thumbs down (no); a thumbs down on every attempt no longer makes another by itself.
 - **Show chips:** the chat's Show chips also have **Images** and **Videos**, each chat keeping its own choice. A request folded
@@ -173,8 +173,8 @@ miner says so and waits, as it does when there is no such drive.
 - **A result marked or hidden:** under each image and video, beside its links, are a star (a favorite, gold), a
   thumbs up (green) and a thumbs down (red). One of them at most: the one chosen stays there alone until it is clicked
   again, which takes the mark off and brings the other two back. **Hide** folds only that image or video away, its
-  links staying, until **Show**; a thumbs down hides it too. **Favorites** and **Liked**, in the menu (☰) and as tabs of
-  the Outputs view, list everything with the star and with the thumbs up; a mark can be taken off there as well. The
+  links staying, until **Show**; a thumbs down hides it too. **Favorites**, **Liked** and **Disliked**, in the menu (☰) and as tabs of
+  the Outputs view, list everything with the star, with the thumbs up and with the thumbs down; a mark can be taken off there as well. The
   marks are kept on the rig, so every device sees them.
 - **The prompt being written** is kept with the chat like its other settings.
 - **Models to download** are folded under the ones on the rig ("7 more to download").
