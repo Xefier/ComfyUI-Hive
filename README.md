@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.80.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.81.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -550,7 +550,7 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 | Z-Image Turbo | text to image; image to image | bf16 | bf16 | 19 GB | Takes your LoRAs |
 | Z-Image Base | text to image | bf16 | bf16 | 19 GB | 25 steps at CFG 4, with a negative prompt. Takes your LoRAs, those of Z-Image Base and not Turbo |
 | Qwen-Image 2.1 Turbo | text to image, up to 2K; edit image | int8 | bf16 | 34 / 40 GB | Editing has its own prompt-refining text encoder, included in the download |
-| MOSS-Image | text to image, 0.25 to 4 megapixels; edit image | bf16 | bf16 | 17 GB | The SFT model. It likes a long, detailed prompt: **Enhance prompt** (off unless you turn it on) has its text encoder rewrite a short one into that first, as ComfyUI's template does, which takes longer. Good at English and Chinese text in the image. The page also sets the steps and CFG. An int8 build (12 GB) for cards under 16 GB. Editing is its edit LoRA, included in the download. Takes your LoRAs |
+| MOSS-Image | text to image, 0.25 to 4 megapixels; edit image | bf16 | bf16 | 17 GB | The SFT model. It likes a long, detailed prompt: **Enhance prompt** (off unless you turn it on) has its text encoder rewrite a short one into that first, as ComfyUI's template does, which takes longer, and needs NVIDIA driver 580 or newer (a worker with an older one is not given such a request). Good at English and Chinese text in the image. The page also sets the steps and CFG. An int8 build (12 GB) for cards under 16 GB. Editing is its edit LoRA, included in the download. Takes your LoRAs |
 | SDXL 1.0 | text to image, 1024 px; image to image | fp16 | fp16 | 6.5 GB | Stability's base model. Takes your LoRAs (SDXL) |
 | Pony Diffusion V6 XL | text to image, 1024 px; image to image | fp16 | fp16 | 6.5 GB | SDXL-based, prompted with tags: start with `score_9, score_8_up, score_7_up`. Clip skip 2 and Euler a, as its author advises. Takes your LoRAs (Pony) |
 | SD 1.5 | text to image, 512 px; image to image | fp16 | fp16 | 2 GB | Takes your LoRAs (SD 1.5) |
