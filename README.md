@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.78.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.79.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -819,7 +819,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   **Edit in timeline** under an image opens a project of its own with the image as its first clip, a still to start a video from.
   The form for a new project can also start from a picture or a video, a file of yours (chosen, dropped or pasted on the projects'
   screen) or an output; videos of yours can be added to a project like its sounds and images, and pasted onto the timeline.
-- **Tracks:** one video track, and sound tracks laid over each other. A video with sound takes the video track and a
+- **Tracks:** a video track, with up to four more over it (+ over the first track, **Video track**, Shift+A: what is on one is shown over the ones under it, as much as its opacity says; a clip of any video track can be cropped to a part of its picture and has a fade in and out, a crossfade on an upper track; a clip of an upper track has **Stabilize** to lie on the picture under it), and sound tracks laid over each other. A video with sound takes the video track and a
   sound track; a sound that belongs to a clip moves with it. Each sound has its volume, fade in and fade out. Sound
   files of your own (WAV, MP3, FLAC, M4A, OGG) are dropped on the timeline or on Media, and are kept with the project.
 - **Stills:** an image from Media's **Images** tab (the outputs' pictures, or PNG, JPEG and WebP files of your own dropped
