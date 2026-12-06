@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.81.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.82.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -80,7 +80,7 @@ miner says so and waits, as it does when there is no such drive.
 - **A prompt put together rather than written:** the **Character** card over the prompt and the **Environment**
   card under it open the prompt builder: a place picked from pictures (a kitchen, a bus stop, a forest) with settings for the time of day,
   the weather, the lights and more, then who is in it, set like a game's character or taken from a preset or a LoRA,
-  what they wear, how and where in that place they are, and what they hold. Their parts of the prompt are added by themselves
+  what they wear, how and where in that place they are, and what they hold, with an optional **Live preview** of the character beside the settings. Their parts of the prompt are added by themselves
   around the words you write: who, what happens, where. See
   [Environments](#environments), [Characters](#characters) and [Props](#props).
 - **A LoRA's trigger prompt:** beside a slot's strength, **Set trigger prompt** asks once for the words the slot's
@@ -142,8 +142,9 @@ miner says so and waits, as it does when there is no such drive.
   colours of another picture you pick, as a request of its own.
 - **A request and what it made, as a pair:** in the chat they are framed together with a rail down the left. Its grip
   moves the pair to another chat of the rig (dragged onto one in the list, or clicked or tapped for a list of the chats
-  and a new one, which is the way on a phone), and the arrow under it folds the pair to one line (its prompt, small
-  pictures of what it made, how it ended), kept by the browser.
+  and a new one, which is the way on a phone). An arrow at the left of the request and of what it made folds each to
+  one row (the request's model, prompt and small pictures of what it started from; the output's small pictures and how it ended),
+  and the gear's **Collapse requests** and **Collapse outputs** set how they start.
 - **Changing an image, editing a video:** an image in the chat has **Change…** (a pencil) beside Use as input, which opens the
   frame dialog on that picture, so it is changed with a model, LoRAs and a prompt set there while the composer is left as
   it is; each picture made is kept in the chat and the outputs. **Edit video** (was Crop) under a video, in the chat, the
@@ -676,7 +677,7 @@ nothing, as the places' do, and a character's part of the prompt comes before th
 setting.
 
 - **Character** is who they are, under Basics, Body, Face, Hair and Details at the left:
-  - **Basics:** gender, age (an adult's: twenties to elderly), ethnicity, the kind of being for another world's story
+  - **Basics:** gender, age (an adult's: twenties to elderly), ethnicity (or a mix of two), the kind of being for another world's story
     (an elf, an orc, an android), the skin's tone and whether it is freckled or lined.
   - **Body:** height, with the upper body's and the legs' length apart from it; body fat for the whole body, and
     muscle; then what can be set apart from the body fat: shoulders, breast size (a woman's), waist, belly, hip
