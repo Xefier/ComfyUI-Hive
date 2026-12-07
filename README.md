@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.82.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.83.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -83,6 +83,7 @@ miner says so and waits, as it does when there is no such drive.
   what they wear, how and where in that place they are, and what they hold, with an optional **Live preview** of the character beside the settings. Their parts of the prompt are added by themselves
   around the words you write: who, what happens, where. See
   [Environments](#environments), [Characters](#characters) and [Props](#props).
+- **3D models of an image:** Pixal3D and TRELLIS.2 (Image to 3D model; on a phone too) are picked in the composer like any other model, with an image attached and nothing to write, and **Triangles** and **Texture size** under it, or by **Make 3D model** under a picture. A model is a textured .glb file, listed by a picture of it and opened in a viewer of its own: drag to turn, the wheel or two fingers to zoom, the right button, Shift or two fingers to move, its shape alone or its triangles, **Compare to original**, and **Download**. The chat's filter has **3D models** beside Images and Videos. Not yet run on a GPU: how much VRAM they need is a guess (16 GB cards and up).
 - **A LoRA's trigger prompt:** beside a slot's strength, **Set trigger prompt** asks once for the words the slot's
   LoRA is called up with and keeps them on the rig with the file; from then on **Add trigger prompt** adds them to the
   end of the prompt (not twice), **Use trigger prompt** makes them the whole prompt in place of what is written
@@ -131,7 +132,7 @@ miner says so and waits, as it does when there is no such drive.
   Generate alone.
 - **The swipe viewer:** an output opened large swipes left for a thumbs down (Undo brings it back), right for a thumbs up, up
   for a sheet with the request's details and links, down to close, a double tap for full screen on a phone, the sides to step. **Separate sound**, among a video's links, makes its sound into a WAV of its own.
-  **Compact** (or H) gives a PC the phone's layout, with the rest in **More**; **Show all** undoes it. **Rate**, beside the chat's filters and in Outputs, goes through what is new, then everything unrated, and has **Compare to favorite** (or V): the file starred last, beside the one rated. Edit image's attempts have **Compare to original** (or V) in the same place: the picture they were made from, tagged Original, beside the attempt and staying there from one attempt to the next. At the end of a pile of
+  **Compact** (or H) gives a PC the phone's layout, with the rest in **More**; **Show all** undoes it. **Rate**, beside the chat's filters and in Outputs, goes through what is new, then everything unrated, and has **Compare to favorite** (or V): the file starred last, beside the one rated. A picture made by Edit image or Image to image has **Compare to original** (or V) in the viewer too, and so do Edit image's attempts: the picture it was made from, tagged Original, beside it and staying there from one picture to the next. At the end of a pile of
   attempts (Edit image's, a gap made with Repeat) **Try again?** is a card of its own, answered by a thumbs up (another attempt, with
   a new seed) or a thumbs down (no); a thumbs down on every attempt no longer makes another by itself.
 - **Show chips:** the chat's Show chips also have **Images** and **Videos**, each chat keeping its own choice. A request folded
