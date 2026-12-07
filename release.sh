@@ -23,6 +23,9 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        # scene-write.js: how a scene becomes the words of a prompt; lora-fit.js: what a LoRA is to a request. The page
        # writes and asks with them, and scene.py with scene-host.js runs them in Node.js for a scene asked over the API
        comfyui-hive/scene-write.js comfyui-hive/lora-fit.js comfyui-hive/scene.py comfyui-hive/scene-host.js
+       # A scene said in words: llm.py asks the rig's own Ollama (the Ollama-Hive miner's) what of the scene changes,
+       # and scene-say.js is the line of the composer it is said in
+       comfyui-hive/llm.py comfyui-hive/scene-say.js
        comfyui-hive/scene-builder.js comfyui-hive/environments.py comfyui-hive/environments.js comfyui-hive/environments.css comfyui-hive/environments.json
        comfyui-hive/characters.py comfyui-hive/characters.js comfyui-hive/characters.json
        # The props of the builder's Props step: its built-in list, and each account's own
