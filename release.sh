@@ -34,7 +34,9 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        # makes anew
        comfyui-hive/image-crop.js comfyui-hive/image-crop.css comfyui-hive/image-mask.js comfyui-hive/image-mask.css
        # The cutter of a stretch of a video, and the viewer's dialog that cuts an output's video with it
-       comfyui-hive/clip-cutter.js comfyui-hive/clip-cutter.css comfyui-hive/video-cut.js)
+       comfyui-hive/clip-cutter.js comfyui-hive/clip-cutter.css comfyui-hive/video-cut.js
+       # What shows a 3D model (a .glb) in the viewer
+       comfyui-hive/model-view.js)
 
 git -C "$program" rev-parse --git-dir >/dev/null 2>&1 \
     || { echo "No clone of xefier-comfyui at $program: set XEFIER_COMFYUI to it" >&2; exit 1; }
