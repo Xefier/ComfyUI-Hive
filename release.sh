@@ -27,7 +27,7 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        # and scene-say.js is the line of the composer it is said in
        comfyui-hive/llm.py comfyui-hive/scene-say.js
        comfyui-hive/scene-builder.js comfyui-hive/environments.py comfyui-hive/environments.js comfyui-hive/environments.css comfyui-hive/environments.json
-       comfyui-hive/characters.py comfyui-hive/characters.js comfyui-hive/characters.json
+       comfyui-hive/characters.py comfyui-hive/characters.js comfyui-hive/characters.json comfyui-hive/character-preview.js
        # The props of the builder's Props step: its built-in list, and each account's own
        comfyui-hive/props.py comfyui-hive/props.js comfyui-hive/props.json
        # The Scene library page: the builder's characters, props and places outside any chat
