@@ -45,7 +45,10 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        comfyui-hive/model-view.js
        # The models the page runs in the browser itself (the mask's Smart select, the voice to text), and the
        # microphone button that writes what is said into a box
-       comfyui-hive/browser-models.js comfyui-hive/voice-input.js)
+       comfyui-hive/browser-models.js comfyui-hive/voice-input.js
+       # How a recording becomes words, which that button hears with, and voice.py with voice-host.js, which make
+       # out the words of a recording sent over the API with it, in Node.js (18 or newer, where a rig has one)
+       comfyui-hive/voice-words.js comfyui-hive/voice.py comfyui-hive/voice-host.js)
 
 git -C "$program" rev-parse --git-dir >/dev/null 2>&1 \
     || { echo "No clone of xefier-comfyui at $program: set XEFIER_COMFYUI to it" >&2; exit 1; }
