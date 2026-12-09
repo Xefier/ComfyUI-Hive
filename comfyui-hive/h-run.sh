@@ -283,15 +283,33 @@ install_comfyui() {
     echo "$wanted" > "$stamp"
 }
 
-# Where ComfyUI finds the models: one folder outside its own, so a new ComfyUI version keeps them
+# The folder of the page program whose catalog says what ComfyUI is set up with: the hub's once it is fetched, else
+# this miner's own
+catalog_folder() {
+    if [[ -n $CH_HUB && -f $CH_WORKER/page.py ]]; then echo "$CH_WORKER"; else echo "$CH_DIR"; fi
+}
+
+# Where ComfyUI finds the models: one folder outside its own, so a new ComfyUI version keeps them. It looks only in the
+# folders of it named here, which the catalog lists (model_folders): a model whose file is in another is refused, as
+# ComfyUI lists no such file. A hub's program from before the catalog listed them names none, and this miner's own
+# catalog does then.
 write_model_paths() {
-    local folder
+    local folder folders="" catalog
+    for catalog in "$(catalog_folder)/catalog.json" "$CH_DIR/catalog.json"; do
+        folders=$("$CH_VENV/bin/python" - "$catalog" 2>> "$LOG_FILE" <<'FOLDERS'
+import json, sys
+print(" ".join(json.load(open(sys.argv[1], encoding="utf-8")).get("model_folders") or []))
+FOLDERS
+        )
+        [[ -n $folders ]] && break
+    done
+    [[ -n $folders ]] || log "The catalog names no model folders: ComfyUI will find no models"
     {
         echo "comfyui_hive:"
         echo "    base_path: $CH_MODELS"
         echo "    is_default: true"
-        for folder in checkpoints diffusion_models text_encoders vae loras clip_vision latent_upscale_models \
-                      upscale_models model_patches embeddings audio_encoders controlnet; do
+        for folder in $folders; do
+            [[ $folder =~ ^[a-z0-9_-]+$ ]] || continue
             echo "    $folder: $folder/"
             mkdir -p "$CH_MODELS/$folder"
         done
@@ -303,9 +321,8 @@ write_model_paths() {
 # changes or ComfyUI was installed anew. One that can't be installed is left out and said: ComfyUI starts without it,
 # and the page says its models can't be used. PyTorch and numpy stay as ComfyUI has them, whatever a pack asks for.
 install_packs() {
-    local program=$CH_DIR list id url commit links folder link kept="$CH_DATA_DIR/pack-constraints.txt"
-    [[ -n $CH_HUB && -f $CH_WORKER/page.py ]] && program=$CH_WORKER
-    list=$("$CH_VENV/bin/python" - "$program/catalog.json" 2>> "$LOG_FILE" <<'PACKS'
+    local list id url commit links folder link kept="$CH_DATA_DIR/pack-constraints.txt"
+    list=$("$CH_VENV/bin/python" - "$(catalog_folder)/catalog.json" 2>> "$LOG_FILE" <<'PACKS'
 import json, sys
 for pack in json.load(open(sys.argv[1], encoding="utf-8")).get("packs") or []:
     print(pack["id"], pack["url"], pack["commit"], ",".join(pack.get("links") or []) or "-")
