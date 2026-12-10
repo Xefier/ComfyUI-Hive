@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.84.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.85.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -59,8 +59,9 @@ miner says so and waits, as it does when there is no such drive.
   those still to download, those that do a task, or those that make video, make sound or take LoRAs.
 - **Nothing is downloaded until you press Download** on a model (or say yes when a Claude session asks, see
   [Claude sessions](#claude-sessions)). It goes into the models folder with a progress bar
-  and can be cancelled; a download that was cut off continues where it stopped. Files that two models share are
-  downloaded once. **Delete** frees the space again, keeping files another downloaded model still uses.
+  and can be cancelled; a download that was cut off continues where it stopped. Each file is checked against its
+  SHA-256 as it comes, and one that came whole and wrong is deleted and downloaded once more. Files that two models
+  share are downloaded once. **Delete** frees the space again, keeping files another downloaded model still uses.
 - **The chat:** pick a downloaded model with the picker beside the tasks (**All models…** at the end of its list opens
   the Models page; a model that isn't downloaded yet is said above the prompt, with Download) and what to make (text to image, image to image, edit image, text to video, image to video), write the
   prompt, and press Generate (or Ctrl+Enter). Size, length and seed can be changed; empty means the model's default
@@ -84,7 +85,7 @@ miner says so and waits, as it does when there is no such drive.
   around the words you write: who, what happens, where. See
   [Environments](#environments), [Characters](#characters) and [Props](#props).
 - **3D models of an image:** Pixal3D and TRELLIS.2 (Image to 3D model; on a phone too) are picked in the composer like any other model, with an image attached and nothing to write, and **Triangles** and **Texture size** under it, or by **Make 3D model** under a picture. A model is a textured .glb file, listed by a picture of it and opened in a viewer of its own: drag to turn, the wheel or two fingers to zoom, the right button, Shift or two fingers to move, its shape alone or its triangles, **Compare to original**, and **Download**. The chat's filter has **3D models** beside Images and Videos. Not yet run on a GPU: how much VRAM they need is a guess (16 GB cards and up).
-- **Language models, as text:** Qwen3.5 9B, Qwen3.5 4B and Gemma 4 12B (run by ComfyUI) and Qwen3.8 27B (run by Ollama, which the rig sets up and manages itself) are models of the catalog with the task **Text to text**: the prompt is sent as written, with a **System prompt**, **Longest answer**, **Temperature** and **Thinking** beside it. The answer is words in the chat under the request (written as it comes for Qwen3.8), with Copy, Use as prompt and Download, code in blocks of their own, and a **Texts** filter. No real model has answered yet on a rig; Ollama's install and a pull from its registry were not run either.
+- **Language models, as text:** Qwen3.5 9B, Qwen3.5 4B and Gemma 4 12B (run by ComfyUI) and Qwen3.8 27B (run by Ollama, which the rig sets up and manages itself) are models of the catalog with the task **Text to text**: the prompt is sent as written, with a **System prompt**, **Longest answer**, **Temperature** and **Thinking** beside it. The answer is words in the chat under the request (written as it comes for Qwen3.8), with Copy, Use as prompt and Download, code in blocks of their own, and a **Texts** filter. A **text chat** (the speech bubble beside the chats' +, or **Carry on in a text chat** under an answer) is a conversation with one model that Ollama runs: each message is answered with those before it, a meter over the prompt says what the conversation takes of the model's context, and before it outgrows that the older part is summarised in place. **Settings** on that model's card set how many answers are written at once, what the context is kept in and its size. No real model has answered yet on a rig; Ollama's install and a pull from its registry were not run either.
 - **Motion for a rigged 3D model:** UniMate (non-commercial weights) makes a rigged .fbx or .glb move as the prompt says, a line for each two seconds. The viewer plays the motion, and under it are Download .fbx, Another motion and **Check rig**, where a joint is put right. It has not run on a rig yet.
 - **A scene said in words:** a line over the Character and Environment cards sets who is where, doing what, from what is typed or spoken, asked of a language model on the rig or hub.
 - **A LoRA's trigger prompt:** beside a slot's strength, **Set trigger prompt** asks once for the words the slot's
