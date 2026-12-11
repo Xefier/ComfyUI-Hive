@@ -39,6 +39,8 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        # The composer's dialogs for an image a request starts from: cropping it, and painting the part image to image
        # makes anew
        comfyui-hive/image-crop.js comfyui-hive/image-crop.css comfyui-hive/image-mask.js comfyui-hive/image-mask.css
+       # The dialog that lays images over each other, each all of itself or a part
+       comfyui-hive/image-combine.js comfyui-hive/image-combine.css
        # The cutter of a stretch of a video, and the viewer's dialog that cuts an output's video with it
        comfyui-hive/clip-cutter.js comfyui-hive/clip-cutter.css comfyui-hive/video-cut.js
        # What shows a 3D model (a .glb) in the viewer
