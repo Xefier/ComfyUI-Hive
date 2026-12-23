@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.87.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.88.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -44,6 +44,15 @@ as XFS, but nothing is mounted at `/var/lib/docker`, the miner installs `xfsprog
 that label that is there already is left as it is) and mounts it. Docker is stopped while the drive comes under its
 folder and started again after. It is not done while a Docker container runs, nor for a drive that isn't XFS: the
 miner says so and waits, as it does when there is no such drive.
+
+## On a Windows PC
+
+A Windows PC with an NVIDIA GPU that is a worker of XefierOS runs the same flight sheet, from v1.88. HiveOS has no part
+in it. The miner fetches a Python of its own, ComfyUI and PyTorch (about 8 GB) into the data folder set for that PC in
+XefierOS, opens the page's port in Windows Firewall to the PC's own network (or to `allow=`), and serves the page on the
+PC's LAN address. `port`, `bind`, `allow`, `peers`, `hub`, `gpus`, `torch_index` and `hf_token` mean what they do on a rig;
+`data_dir`, `reset_oc`, `allow_docker` and `comfyui_version` do nothing there. LoRAs aren't trained on a Windows PC. Not
+tried yet: the whole installation on a real one.
 
 ## The page
 
@@ -1001,6 +1010,8 @@ curl -s http://$(cat /run/comfyui-hive/address):8188/system_stats | jq
 - `h-stats.sh`: dashboard stats
 - `h-config.sh`: checks the flight sheet settings and writes `comfyui-hive.conf`
 - `h-common.sh`, `h-log.sh`: settings, paths and helpers they share
+- `win-run.ps1`, `win-config.ps1`, `win-stats.ps1`, `win-stop.ps1`, `win-common.ps1` and `local_worker.py`: the same on a
+  Windows PC (see On a Windows PC); put into the package from `xefier-comfyui` too
 - `client/comfyui_hive_mcp.py`: the Claude Code tools (MCP server, runs on the PC); `client/comfyui-hive.cmd` / `.ps1` register it
 
 Build the package with `bash release.sh`: it makes `comfyui-hive-v<version>.tar.gz` from what is committed here and
