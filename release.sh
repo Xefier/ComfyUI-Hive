@@ -50,7 +50,10 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        comfyui-hive/browser-models.js comfyui-hive/voice-input.js
        # How a recording becomes words, which that button hears with, and voice.py with voice-host.js, which make
        # out the words of a recording sent over the API with it, in Node.js (18 or newer, where a rig has one)
-       comfyui-hive/voice-words.js comfyui-hive/voice.py comfyui-hive/voice-host.js)
+       comfyui-hive/voice-words.js comfyui-hive/voice.py comfyui-hive/voice-host.js
+       # What runs all this on a Windows PC that is a worker of XefierOS, in place of the h-*.sh scripts
+       comfyui-hive/local_worker.py comfyui-hive/win-common.ps1 comfyui-hive/win-config.ps1 comfyui-hive/win-run.ps1
+       comfyui-hive/win-stats.ps1 comfyui-hive/win-stop.ps1)
 
 git -C "$program" rev-parse --git-dir >/dev/null 2>&1 \
     || { echo "No clone of xefier-comfyui at $program: set XEFIER_COMFYUI to it" >&2; exit 1; }
