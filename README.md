@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.90.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.91.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -318,8 +318,8 @@ tried yet: the whole installation on a real one.
 - **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
   under the task buttons: each slot is a file, picked from a pop-up over its row (a screen of its own on a phone, with Cancel and Use) (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
   that are used at either side of 0; the picker can be resized by its corner grip, and a LoRA whose picture is a video plays it under the pointer; double-click it to go back to 1) or typed (-10 to 10); a slot left on "none"
-  isn't used. They are added on top of what the model's workflow already applies, the Wan 2.2 14B speed-up LoRAs
-  included. Wan 2.2 14B is two models, a high-noise and a low-noise one, and every LoRA goes to both: a LoRA that comes
+  isn't used. They are added on top of what the model's workflow already applies, the speed-up LoRAs of
+  Wan 2.2 14B and MiniMax H3 included. Wan 2.2 14B is two models, a high-noise and a low-noise one, and every LoRA goes to both: a LoRA that comes
   as one file (a Wan 2.1 LoRA, say) is used for both, and for one that comes as a high and a low file, pick the high
   file in the slot and the low file under **low noise**. The page goes by the file names (`high`/`low` as a word in the
   name, as in `..._high_noise.safetensors`): picking either half of a pair whose other half is on the rig puts the high
@@ -562,7 +562,7 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 | Wan 2.2 5B | text/image to video, 720p 24 fps | fp16 | fp16 | 17 GB | Takes your LoRAs |
 | HunyuanVideo 1.5 | text/image to video, 720p 24 fps | fp16 run as fp8 | fp16 | 43 GB | Takes your LoRAs |
 | LTX-2.5 | text/image to video with sound | not offered | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
-| MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber |
+| MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber. Their **Optimization** fold has the presets **Full quality** (20 steps), **Balanced** (its speed-up LoRA at 8 steps, try first) and **Fastest** (at 6), and sliders for the speed-up and the steps |
 | Z-Image Turbo | text to image; image to image | bf16 | bf16 | 19 GB | Takes your LoRAs |
 | Z-Image Base | text to image | bf16 | bf16 | 19 GB | 25 steps at CFG 4, with a negative prompt. Takes your LoRAs, those of Z-Image Base and not Turbo |
 | Qwen-Image 2.1 Turbo | text to image, up to 2K; edit image | int8 | bf16 | 34 / 40 GB | Editing has its own prompt-refining text encoder, included in the download |
