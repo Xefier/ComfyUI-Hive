@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.89.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.90.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -256,7 +256,7 @@ tried yet: the whole installation on a real one.
 - **Chats:** the requests are kept in chats, listed in the side under **Chats**, below the timeline projects, which folds its list away with the
   arrow beside it (and so does **Timelines**, above it, the timeline projects). **New chat** starts one; it is named after its
   first prompt until you **Rename** it (the pencil beside its name). A card's Rename, Archive (an eye crossed out) and
-  Delete (a trash can) are icons on its own row: on the card pointed at, the open one, and always on a phone. Click a chat to open it; which chat is open is each browser's own, so a PC and
+  Delete (a trash can) are icons on its own row: on the card pointed at, the open one, and always on a phone. Click a chat to open it; the page opens with none open, its right side blank until one is picked, and a reload stays on the open one. Which chat is open is each browser tab's own, so a PC and
   a phone can be in different chats of the same rig. **Archive** takes a chat off the list without removing anything
   (**Show archived** brings the archived ones back to open or unarchive; a new request in one unarchives it).
   **Delete** removes the chat with its requests and the images and videos they made, unless a request is waiting or
