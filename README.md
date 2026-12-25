@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.94.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.95.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -287,7 +287,7 @@ tried yet: the whole installation on a real one.
   Either way each side is rounded to the model's multiple, and the page says when it scaled or rounded. Attaching a
   start frame sets Width and Height to it by itself, as Use image size does (an end frame does while there is no start frame).
   Qwen-Image's editing and image to image take their size from the image by themselves, so they have neither button.
-- **The end frame:** a model that can end a video on a given picture (Wan 2.2 14B, LTX-2.5 and MiniMax H3) has the task
+- **The end frame:** a model that can end a video on a given picture (Wan 2.2 14B, LTX-2.5, MiniMax H3 and Sulphur 3) has the task
   *First and last frame*, with an end frame beside the start frame: side by side where there is room, the start on the
   left, one over the other on a phone. In *Image to video* on such a model a **+ End frame** box switches to it. The
   end frame may be left out (the video then ends where the model takes it), and in *First and last frame* the start frame may be left out instead (its box says optional: the video is made up to the end frame; not both, nor in a row), and it does what the start frame does: drop,
@@ -325,7 +325,7 @@ tried yet: the whole installation on a real one.
   (its depth, edges or people's poses, by **Follows**) in the look of the prompt. **Use its first frame** takes the video's first frame as the start
   frame to change into the look wanted with **Change…**; **Match aspect ratio** and **Use again** work as for other starts. The rig takes the video at
   16 fps, cut to the size and length asked. It takes Wan 2.2 14B's LoRAs.
-- **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
+- **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Sulphur 3 (its videos, with H3's LoRAs), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
   under the task buttons: each slot is a file, picked from a pop-up over its row (a screen of its own on a phone, with Cancel and Use) (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
   that are used at either side of 0; the picker can be resized by its corner grip, and a LoRA whose picture is a video plays it under the pointer; double-click it to go back to 1) or typed (-10 to 10); a slot left on "none"
   isn't used. They are added on top of what the model's workflow already applies, the speed-up LoRAs of
@@ -574,6 +574,7 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 | HunyuanVideo 1.5 | text/image to video, 720p 24 fps | fp16 run as fp8 | fp16 | 43 GB | Takes your LoRAs |
 | LTX-2.5 | text/image to video with sound | not offered | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
 | MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber. Their **Optimization** fold has the presets **Full quality** (20 steps), **Balanced** (its speed-up LoRA at 8 steps, try first) and **Fastest** (at 6), and sliders for the speed-up and the steps |
+| Sulphur 3 | text/image to video with sound, text to image | w4a8 | int8 | 35 / 44 GB (11 / 20 GB with MiniMax H3 there) | MiniMax H3 trained further by [SulphurAI](https://huggingface.co/SulphurAI/Sulphur-3) without H3's limits on what it shows. Used as H3 is: the same workflows, presets, prompt form, text encoder, VAEs and license, and it takes H3's LoRAs. The w4a8 build is SulphurAI's, the int8 one [n3k0d3v's](https://huggingface.co/n3k0d3v/Sulphur3-INT8-ConvRot). Not yet run on these cards |
 | Z-Image Turbo | text to image; image to image | bf16 | bf16 | 19 GB | Takes your LoRAs |
 | Z-Image Base | text to image | bf16 | bf16 | 19 GB | 25 steps at CFG 4, with a negative prompt. Takes your LoRAs, those of Z-Image Base and not Turbo |
 | Qwen-Image 2.1 Turbo | text to image, up to 2K; edit image | int8 | bf16 | 34 / 40 GB | Editing has its own prompt-refining text encoder, included in the download |
@@ -871,7 +872,7 @@ arranged on a timeline and exported as one video. On a rig by itself and on a hu
   the export, so the two sound alike; a sound at a new speed or pitch is heard a moment after it is set.
 - **Filling a gap:** dragging across an empty stretch of the video track makes a gap, and the Composer panel (the
   chat's own composer, moved in) makes a video for it: from the last frame of the clip before, and, with a model that
-  takes an end frame (Wan 2.2 14B, LTX-2.5 and MiniMax H3, *First and last frame*), to the first frame of the clip after. Only the models that
+  takes an end frame (Wan 2.2 14B, LTX-2.5, MiniMax H3 and Sulphur 3, *First and last frame*), to the first frame of the clip after. Only the models that
   can do what the gap needs, at the project's size, are offered; the others say why not. The gap shows the request's
   progress and becomes the clip; Another attempt makes one more to switch between. A fill without an end frame is
   made a little longer and the rest stays past the clip's end, to be dragged out; one with an end frame is kept whole
