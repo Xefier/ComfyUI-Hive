@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.92.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.93.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -68,7 +68,8 @@ tried yet: the whole installation on a real one.
   those still to download, those that do a task, or those that make video, make sound or take LoRAs.
 - **Nothing is downloaded until you press Download** on a model (or say yes when a Claude session asks, see
   [Claude sessions](#claude-sessions)). It goes into the models folder with a progress bar
-  and can be cancelled; a download that was cut off continues where it stopped. Each file is checked against its
+  and can be cancelled; a download whose connection drops goes on by itself where it stopped (it fails after about six
+  minutes with nothing more coming, and Download continues it then). Each file is checked against its
   SHA-256 as it comes, and one that came whole and wrong is deleted and downloaded once more. Files that two models
   share are downloaded once. **Delete** frees the space again, keeping files another downloaded model still uses.
 - **The chat:** pick a downloaded model with the picker beside the tasks (**All models…** at the end of its list opens
