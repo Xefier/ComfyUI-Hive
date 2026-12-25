@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.93.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.94.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -85,7 +85,7 @@ tried yet: the whole installation on a real one.
   goes back; when a request takes longer than estimated it waits just short of full.
 - **Negative prompt:** a model that listens to one has a **Negative prompt** line among its settings, filled with
   the model's own; what you write there is what the picture or video should not have, and an empty line goes back
-  to the model's own. Wan 2.2 5B, HunyuanVideo 1.5, SD 1.5, SDXL, Pony and Qwen's image edit have it. The others
+  to the model's own. Wan 2.2 5B, HunyuanVideo 1.5, SD 1.5, SDXL, Pony, Illustrious and Qwen's image edit have it. The others
   run at a guidance of 1 (Wan 2.2 14B with its 4-step LoRAs, Z-Image Turbo, Qwen's text to image), where a
   negative prompt changes nothing, or guide in a way of their own (LTX, MiniMax): they don't show the line.
 - **A prompt put together rather than written:** the **Character** card over the prompt and the **Environment**
@@ -276,7 +276,7 @@ tried yet: the whole installation on a real one.
 - **The image for image to video, image to image or to edit:** drop it on the chat, paste it (Ctrl+V, from a screenshot or a copied image), or
   choose a file. A preview shows it with its size; it stays attached across task and model switches until **Remove**.
   Pasting or dropping an image while on a text task switches to the model's task that starts from one (image to
-  video, image to image for SDXL, Pony, SD 1.5 and Z-Image, or edit image for Qwen-Image). Images other than
+  video, image to image for SDXL, Pony, Illustrious, SD 1.5 and Z-Image, or edit image for Qwen-Image). Images other than
   PNG, JPEG and WebP are turned into PNG first. Two buttons fit the video's size to the image:
   - **Use image size**: the image's own width and height, so the video starts from the exact image. A bigger image
     than the model takes is scaled down to fit, keeping its shape.
@@ -300,7 +300,16 @@ tried yet: the whole installation on a real one.
   first turns the instruction into a fuller one, as in ComfyUI's own template. MOSS-Image edits the same way, with
   the instruction used as written and the image kept at its own size when that is between 0.25 and 4 megapixels
   (scaled into that range otherwise).
-- **Image to image** (SDXL 1.0, Pony Diffusion V6 XL, SD 1.5 and Z-Image Turbo): attach a picture and describe in the
+- **Finding a model on Civitai:** a model such as Hassaku is no LoRA but a whole model, somebody's further training of
+  another. **Find on Civitai** under **Models** searches the site for those made from SD 1.5, SDXL 1.0, Pony Diffusion
+  V6 XL, Illustrious XL, Z-Image Turbo or Base, or MOSS-Image. A model picked there shows its versions, one of which is
+  added, by **Add and download** or by **Only add**, which leaves the download to its card under **Models**. It is then
+  a model like the others, run by the workflows and settings of the model it was made from, and taking that model's
+  LoRAs. **Remove** on its card takes it and its file away again. Models the site marks as mature are listed only when
+  **Mature** isn't "hidden", and many downloads need the Civitai API key, the same one as the LoRAs'. The head of a
+  file is read before it is added: one that wouldn't run (no VAE or text encoder in it, an inpainting model, another
+  shape) is refused with why, and only `.safetensors` files can be added.
+- **Image to image** (SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL, SD 1.5 and Z-Image Turbo): attach a picture and describe in the
   prompt the whole picture to make of it ("a watercolour of a red cottage in a meadow"), not the change. It is scaled
   to the model's size in its own shape (about 1 megapixel, a quarter of that for SD 1.5) and redrawn. **Strength**
   (0.05 to 1) says how much of it is made anew: low keeps it and changes the style and detail, high keeps only its
@@ -316,7 +325,7 @@ tried yet: the whole installation on a real one.
   (its depth, edges or people's poses, by **Follows**) in the look of the prompt. **Use its first frame** takes the video's first frame as the start
   frame to change into the look wanted with **Change…**; **Match aspect ratio** and **Use again** work as for other starts. The rig takes the video at
   16 fps, cut to the size and length asked. It takes Wan 2.2 14B's LoRAs.
-- **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
+- **LoRAs:** Wan 2.2 (14B and 5B), HunyuanVideo 1.5, LTX-2.5, MiniMax H3 (its videos), Z-Image Turbo, SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL and SD 1.5 take up to 8 of your own LoRAs per request, in **LoRAs**
   under the task buttons: each slot is a file, picked from a pop-up over its row (a screen of its own on a phone, with Cancel and Use) (the ones for the model picked, those with a picture as tiles and the rest as a list, with a search of their names and trigger prompts), and a strength (1 by default, negative allowed), set with the slider (-10 to 10, for slider LoRAs
   that are used at either side of 0; the picker can be resized by its corner grip, and a LoRA whose picture is a video plays it under the pointer; double-click it to go back to 1) or typed (-10 to 10); a slot left on "none"
   isn't used. They are added on top of what the model's workflow already applies, the speed-up LoRAs of
@@ -327,7 +336,7 @@ tried yet: the whole installation on a real one.
   one in the slot and the low one under **low noise**, and a half used alone, a pair the wrong way round, or a pair's
   file on a model other than Wan 2.2 14B gets a warning under its slot. A half alone does little: the high-noise model
   makes the shapes and the motion, and gets the low-noise file too. On the video models only the video model is changed, not the
-  text encoder (ComfyUI's `LoraLoaderModelOnly`); on SDXL, Pony and SD 1.5 a LoRA changes the text encoder too, at
+  text encoder (ComfyUI's `LoraLoaderModelOnly`); on SDXL, Pony, Illustrious and SD 1.5 a LoRA changes the text encoder too, at
   the same strength (`LoraLoader`), as LoRAs for those expect. A request in the history says which LoRAs it used.
   - **Turning an image:** the start frame and the end frame each have **Turn** once an image is attached: a slider
     and a number, by any angle either way, and **Level** to go back. It is the clip cutter's turn: what is kept is
@@ -399,10 +408,11 @@ tried yet: the whole installation on a real one.
     prompt, with files for one model or for one task (text to video, image to video and so on), the
     characters or the others, or with one mark.
   - **Which model a LoRA is for:** a LoRA works only on the family it was trained for, which its Civitai page gives
-    as the base model: "SD 1.5" for SD 1.5, "SDXL 1.0" for SDXL, "Pony" for Pony Diffusion V6 XL, "Wan Video" for Wan
+    as the base model: "SD 1.5" for SD 1.5, "SDXL 1.0" for SDXL, "Pony" for Pony Diffusion V6 XL,
+    "Illustrious" or "NoobAI" for Illustrious XL, "Wan Video" for Wan
     (a Wan 2.1 14B LoRA works on Wan 2.2 14B too), "HunyuanVideo" for HunyuanVideo. One for another family
-    fails no request: ComfyUI finds nothing it fits and it simply changes nothing. Pony and SDXL LoRAs load on each
-    other's model but work poorly there.
+    fails no request: ComfyUI finds nothing it fits and it simply changes nothing. SDXL, Pony and Illustrious LoRAs load on
+    each other's models but work poorly there.
   - **Finding one on Civitai:** under **LoRAs**, **Find on Civitai** opens a search of civitai.com or civitai.red
     (picked at its top), by words, by model (only LoRAs for a model of the catalog are listed: each model's `civitai`
     in `tools/catalog-src.json` names the site's base models it stands for), by order and period, with the site's own
@@ -570,11 +580,12 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 | MOSS-Image | text to image, 0.25 to 4 megapixels; edit image | bf16 | bf16 | 17 GB | The SFT model. It likes a long, detailed prompt: **Enhance prompt** (off unless you turn it on) has its text encoder rewrite a short one into that first, as ComfyUI's template does, which takes longer, and needs NVIDIA driver 580 or newer (a worker with an older one is not given such a request). Good at English and Chinese text in the image. The page also sets the steps and CFG. An int8 build (12 GB) for cards under 16 GB. Editing is its edit LoRA, included in the download. Takes your LoRAs |
 | SDXL 1.0 | text to image, 1024 px; image to image | fp16 | fp16 | 6.5 GB | Stability's base model. Takes your LoRAs (SDXL) |
 | Pony Diffusion V6 XL | text to image, 1024 px; image to image | fp16 | fp16 | 6.5 GB | SDXL-based, prompted with tags: start with `score_9, score_8_up, score_7_up`. Clip skip 2 and Euler a, as its author advises. Takes your LoRAs (Pony) |
+| Illustrious XL | text to image, 1024 px; image to image | fp16 | fp16 | 6.5 GB | SDXL-based, trained on anime pictures and their Danbooru tags. v0.1, which most Illustrious models and LoRAs are made from. Euler a, 28 steps at CFG 6. Takes your LoRAs (Illustrious, NoobAI). Not yet run on these cards |
 | SD 1.5 | text to image, 512 px; image to image | fp16 | fp16 | 2 GB | Takes your LoRAs (SD 1.5) |
 | MMAudio | sound for a video, 44.1 kHz | fp16 | fp16 | 5 GB | Needs its node pack, which the miner installs. Weights for non-commercial use |
 | HunyuanVideo-Foley | sound for a video, 48 kHz | fp16 | fp16 | 11 GB | Needs its node pack; fetches two encoders (2.3 GB) on first use. An fp8 build (6 GB) for cards under 16 GB |
 
-SDXL, Pony and SD 1.5 share ComfyUI's SDXL template (one checkpoint, prompt, sampler, decode), with the page also
+SDXL, Pony, Illustrious and SD 1.5 share ComfyUI's SDXL template (one checkpoint, prompt, sampler, decode), with the page also
 setting the steps and CFG and a fixed negative prompt per model. The workflows are ComfyUI's own templates for each model, as its editor offers them (with their defaults: speed-up LoRAs
 on, sizes, lengths); only the prompt, image, size, length and seed are set by the page, and your LoRAs added. **Which build fits which card is
 an estimate** from the files' sizes and the templates' own notes (the Wan 2.2 template measured its fp8 build at 84% of
@@ -616,7 +627,7 @@ until something is set. A landscape has no decor, wear or period, and a setting 
 picked isn't shown.
 
 **Written as** the model picked in the chat reads best: sentences for the models that read a description, tags for
-those trained on them (SD 1.5, SDXL and Pony: `"prompt_style": "tags"` in the catalog), or as chosen there.
+those trained on them (SD 1.5, SDXL, Pony and Illustrious: `"prompt_style": "tags"` in the catalog), or as chosen there.
 
 **The prompt is put together by itself.** What the builder writes never goes in the prompt box: the box holds your
 own words, and a request is sent with the characters' part before them and the place's part after them, in that
