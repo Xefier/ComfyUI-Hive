@@ -439,6 +439,25 @@ tried yet: the whole installation on a real one.
     gives in that window and which is kept in the data folder as `civitai_key` (or `CIVITAI_TOKEN` in the
     environment). Versions in early access, and files that aren't `.safetensors`, can't be downloaded. The rig or
     hub asks the site, not the browser, which only loads the pictures (`lorasearch.py`, `lorasearch.js`).
+  - **LoRA gallery:** pictures and videos people made with LoRAs, from Civitai, each with how it was made. It is a view of
+    its own, opened from the menu, from **Gallery** at the top of **LoRAs**, or for one LoRA alone from **See its
+    gallery** on its card and in the search's window. It is filtered by the LoRA (the box offers your own first, then
+    the site's), by model, images or videos, order, period and **Mature**, as in the search.
+    - A picture opens its prompt, negative prompt and settings, and the model and LoRAs it was made with, their strengths
+      beside them. So do the example pictures in the search's window and under **LoRAs**. Each part that isn't here has a
+      **Download**, and one for all the LoRAs or for everything is at the foot, with how much that is. A model is added
+      like one found on Civitai, so by an admin only, and has to be made from one of this studio's; a part of a model
+      the studio doesn't have can't be downloaded, and is said to be so. What the site doesn't know is listed by name.
+    - **Start a chat** opens a new chat with the prompt, the model and the LoRAs at their strengths set, ready to send;
+      **With its size, steps and CFG** sets those too, except the steps and CFG of a model with a speed-up. What isn't
+      here is left out, and where the picture's model isn't, the one it was made from stands in. A LoRA of a model built
+      alike (SDXL, Pony, Illustrious) gets files for the chat's model too, as **+ Model** does; one of another kind is
+      left out.
+    - **From a chat:** **Gallery** in the LoRA picker (**+ LoRA**) opens it for that chat, at its model. **Set up in this
+      chat** then puts all of it in that chat's input as its next request, unsent; **Undo** brings back what was there.
+    - Many pictures have their prompt hidden by who made them, and some name no model or LoRAs: the site gives no more of
+      them. The rig or hub asks the site (`loragallery.py`, `loragallery.js`); `tools/test_gallery.py` tries it on a
+      throwaway rig and hub with a stand-in for Civitai.
   - **Adding one:** drop a `.safetensors` file on the chat or choose it in the LoRAs box; it uploads into the rig's
     `models/loras` folder with a progress bar and can be cancelled. 8 GB at most each, `.safetensors` only, and
     the name keeps only letters, digits, spaces and `. _ - + ( )`. A file copied into that folder by hand (in a
