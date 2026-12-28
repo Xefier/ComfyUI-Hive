@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.95.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.96.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -456,8 +456,7 @@ tried yet: the whole installation on a real one.
     - **From a chat:** **Gallery** in the LoRA picker (**+ LoRA**) opens it for that chat, at its model. **Set up in this
       chat** then puts all of it in that chat's input as its next request, unsent; **Undo** brings back what was there.
     - Many pictures have their prompt hidden by who made them, and some name no model or LoRAs: the site gives no more of
-      them. The rig or hub asks the site (`loragallery.py`, `loragallery.js`); `tools/test_gallery.py` tries it on a
-      throwaway rig and hub with a stand-in for Civitai.
+      them. The rig or hub asks the site (`loragallery.py`, `loragallery.js`).
   - **Adding one:** drop a `.safetensors` file on the chat or choose it in the LoRAs box; it uploads into the rig's
     `models/loras` folder with a progress bar and can be cancelled. 8 GB at most each, `.safetensors` only, and
     the name keeps only letters, digits, spaces and `. _ - + ( )`. A file copied into that folder by hand (in a
@@ -588,11 +587,11 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 
 | Model | Makes | 4090 (24 GB) | 5090 (32 GB) | Download | Notes |
 |---|---|---|---|---|---|
-| Wan 2.2 14B | text/image to video, 16 fps | fp8 | fp8 | 64 GB | Both experts and the 4-step speed-up LoRAs, for both tasks, its **Optimization** fold (closed until opened) has three presets, **Full quality**, **Balanced** (try first) and **Fastest**, and sliders for each half's speed-up, steps and CFG. Up to 10 seconds (trained on 5: past that the composer warns that detail can be lost). Takes your LoRAs |
+| Wan 2.2 14B | text/image to video, 16 fps | fp8 | fp8 | 64 GB | Both experts and the 4-step speed-up LoRAs, for both tasks, its **Optimization** fold (closed until opened) has three presets, **Full quality**, **Balanced** (try first) and **Fastest** (as it starts), and sliders for each half's speed-up, steps and CFG. Up to 10 seconds (trained on 5: past that the composer warns that detail can be lost). Takes your LoRAs |
 | Wan 2.2 5B | text/image to video, 720p 24 fps | fp16 | fp16 | 17 GB | Takes your LoRAs |
 | HunyuanVideo 1.5 | text/image to video, 720p 24 fps | fp16 run as fp8 | fp16 | 43 GB | Takes your LoRAs |
 | LTX-2.5 | text/image to video with sound | not offered | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
-| MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber. Their **Optimization** fold has the presets **Full quality** (20 steps), **Balanced** (its speed-up LoRA at 8 steps, try first) and **Fastest** (at 6), and sliders for the speed-up and the steps |
+| MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber. Their **Optimization** fold has the presets **Full quality** (20 steps), **Balanced** (its speed-up LoRA at 8 steps, try first) and **Fastest** (at 6, as it starts), and sliders for the speed-up and the steps |
 | Sulphur 3 | text/image to video with sound, text to image | w4a8 | int8 | 35 / 44 GB (11 / 20 GB with MiniMax H3 there) | MiniMax H3 trained further by [SulphurAI](https://huggingface.co/SulphurAI/Sulphur-3) without H3's limits on what it shows. Used as H3 is: the same workflows, presets, prompt form, text encoder, VAEs and license, and it takes H3's LoRAs. The w4a8 build is SulphurAI's, the int8 one [n3k0d3v's](https://huggingface.co/n3k0d3v/Sulphur3-INT8-ConvRot). Not yet run on these cards |
 | Z-Image Turbo | text to image; image to image | bf16 | bf16 | 19 GB | Takes your LoRAs |
 | Z-Image Base | text to image | bf16 | bf16 | 19 GB | 25 steps at CFG 4, with a negative prompt. Takes your LoRAs, those of Z-Image Base and not Turbo |
