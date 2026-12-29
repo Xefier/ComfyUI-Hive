@@ -40,6 +40,8 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        # ComfyUI workflow imported as a model of the chat: read (convert.py turns the editor's format into the API's),
        # kept and run, and its window
        comfyui-hive/addedmodels.py comfyui-hive/flowmodels.py comfyui-hive/convert.py comfyui-hive/flowmodel.js comfyui-hive/flowmodel.css
+       # The versions of the speed-up LoRA built into a model
+       comfyui-hive/speedups.py
        # The LoRA gallery: what others made with LoRAs, and how
        comfyui-hive/loragallery.py comfyui-hive/loragallery.js comfyui-hive/loragallery.css
        # The composer's dialogs for an image a request starts from: cropping it, and painting the part image to image
