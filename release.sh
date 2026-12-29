@@ -36,6 +36,10 @@ parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py com
        comfyui-hive/presets.py comfyui-hive/templates.py
        # The LoRAs view's search of Civitai and its downloads, and the whole models found there
        comfyui-hive/lorasearch.py comfyui-hive/lorasearch.js comfyui-hive/lorasearch.css comfyui-hive/foundmodels.py
+       # The list of models added on a rig or hub, which those found on Civitai and the imported workflows share, and a
+       # ComfyUI workflow imported as a model of the chat: read (convert.py turns the editor's format into the API's),
+       # kept and run, and its window
+       comfyui-hive/addedmodels.py comfyui-hive/flowmodels.py comfyui-hive/convert.py comfyui-hive/flowmodel.js comfyui-hive/flowmodel.css
        # The LoRA gallery: what others made with LoRAs, and how
        comfyui-hive/loragallery.py comfyui-hive/loragallery.js comfyui-hive/loragallery.css
        # The composer's dialogs for an image a request starts from: cropping it, and painting the part image to image

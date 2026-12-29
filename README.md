@@ -301,14 +301,18 @@ tried yet: the whole installation on a real one.
   the instruction used as written and the image kept at its own size when that is between 0.25 and 4 megapixels
   (scaled into that range otherwise).
 - **Finding a model on Civitai:** a model such as Hassaku is no LoRA but a whole model, somebody's further training of
-  another. **Find on Civitai** under **Models** searches the site for those made from SD 1.5, SDXL 1.0, Pony Diffusion
-  V6 XL, Illustrious XL, Z-Image Turbo or Base, or MOSS-Image. A model picked there shows its versions, one of which is
+  another. **Find on Civitai** under **Models** searches the site for those made from MiniMax H3, LTX-2.5, Wan 2.2 5B,
+  SD 1.5, SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL, Z-Image Turbo or Base, or MOSS-Image. A model picked there shows its versions, one of which is
   added, by **Add and download** or by **Only add**, which leaves the download to its card under **Models**. It is then
   a model like the others, run by the workflows and settings of the model it was made from, and taking that model's
   LoRAs. **Remove** on its card takes it and its file away again. Models the site marks as mature are listed only when
   **Mature** isn't "hidden", and many downloads need the Civitai API key, the same one as the LoRAs'. The head of a
   file is read before it is added: one that wouldn't run (no VAE or text encoder in it, an inpainting model, another
-  shape) is refused with why, and only `.safetensors` files can be added.
+  shape) is refused with why, and only `.safetensors` files can be added, in any precision ComfyUI reads: GGUF files
+  can't. One made from MiniMax H3 whose name says turbo starts at its own steps with the speed-up LoRA off, and one of
+  the kind made for reference pictures (ref2va) says that it may follow a start or end image less closely. LTX-2.5's
+  are checked against LTX-2.5's own file, which needs the Hugging Face token. None can be made from Wan 2.2 14B here,
+  which is two models that work together.
 - **Image to image** (SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL, SD 1.5 and Z-Image Turbo): attach a picture and describe in the
   prompt the whole picture to make of it ("a watercolour of a red cottage in a meadow"), not the change. It is scaled
   to the model's size in its own shape (about 1 megapixel, a quarter of that for SD 1.5) and redrawn. **Strength**
@@ -447,10 +451,23 @@ tried yet: the whole installation on a real one.
     the LoRA's name picks another version or all of them, read as one list in the order chosen (of a LoRA with more than
     12 versions, the 12 downloaded most). The site groups pictures by post and puts those the LoRA's maker pinned first,
     which this doesn't.
+    - **Ratings:** each picture has the star, the thumbs up and the thumbs down an output has, one at most: over its tile
+      with a mouse, and at the top of its recipe (1 thumbs down, 2 star, 3 thumbs up), which is where a finger gives
+      them; a tile shows the one it has. **Any rating** over the gallery lists the **Favorites**, those **Liked**,
+      **Liked or better**, **Disliked** or **Not rated** instead, together with the LoRA, user, model and kind picked,
+      the latest rated first. A thumbs down leaves a picture out of every other list, which says how many it left out.
+      They are the studio's own (`gallery_marks.json` in the data folder), each account's its own, and Civitai isn't
+      told. A list also says so when **Mature: hidden** leaves pictures out: that can be most of what somebody made.
     - **Which user?** lists what one user of the site put there, with the LoRA picked or, with none picked, everything
-      of theirs: of all time and without a LoRA too, until you set that otherwise. The box offers who is in the list
-      now and the users the site finds, which are only those who published models; any other name is typed whole. The
-      name in a picture's recipe does the same. Each filter that is on is taken off by its ×.
+      of theirs: of all time, of any model and without a LoRA too, until you set that otherwise (the model and the kind
+      set for the whole gallery don't carry over to one user's list or one LoRA's). The box offers who is in the list
+      now, whose pictures were seen here before, and the users the site finds, which are only those who published
+      models; anybody else is found by their whole name, in small or capital letters, or by the address of their page,
+      and the box says when nobody of that name has pictures there. The name in a picture's recipe does the same. **Save
+      user**, beside the name over their list and in a recipe, keeps them in a quick list: a line of names over the
+      pictures, a click on one listing theirs (again: anybody's), and the first in the box. It is each account's own
+      (`gallery_users.json` in the data folder); **✓ Saved** takes one out. Each filter that
+      is on is taken off by its ×.
     - A picture opens its prompt, negative prompt and settings, and the model and LoRAs it was made with, their strengths
       beside them. So do the example pictures in the search's window and under **LoRAs**. Each part that isn't here has a
       **Download**, and one for all the LoRAs or for everything is at the foot, with how much that is. A model is added
@@ -471,8 +488,11 @@ tried yet: the whole installation on a real one.
       **With its first frame as the input image** (of a video; on for a model that starts from an image) attaches the
       first frame of the video, which is what it was made from or nearly: Civitai doesn't have the image itself. Of an
       image, **With the picture as the input image** makes it anew from the picture, or edits it, with a model that can.
-      **With its size, steps and CFG** sets those too, except the steps and CFG of a model with a speed-up. What isn't
-      here is left out, and where the picture's model isn't, the one it was made from stands in. A LoRA of a model built
+      **With its size, steps and CFG** sets those too, except the steps and CFG of a model with a speed-up. **With its
+      length** (on to begin with) sets how long the video is to be to this one's length, or the nearest the model makes;
+      the site doesn't say it, so the browser reads it from the video. On a phone these are folded into one line that
+      says which are on; a tap opens them. What isn't here is left out, and where the picture's model isn't, the one it
+      was made from stands in. A LoRA of a model built
       alike (SDXL, Pony, Illustrious) gets files for the chat's model too, as **+ Model** does; one of another kind is
       left out.
     - **From a chat:** **Gallery** in the LoRA picker (**+ LoRA**) opens it for that chat, at its model. **Set up in this
@@ -498,6 +518,27 @@ tried yet: the whole installation on a real one.
     subfolder too) is listed as well. **Delete** removes one, unless a waiting or running request uses it.
   - They are apart from the models' Download and Delete: deleting a model never removes one of your LoRAs, and the
     LoRAs a model brings aren't in this list.
+- **Importing a workflow as a model:** a ComfyUI workflow of your own, or one that came with a picture of the LoRA
+  gallery, can be a model of the chat. **Import a workflow** under **Models** (or in the composer's list of models)
+  takes the `.json` that ComfyUI's Save or Export (API) gives, a `.png` that ComfyUI made, or the workflow pasted;
+  **Use as a model in the chat** in a gallery recipe's Workflow section takes that one. An admin's only: a workflow
+  runs whatever its nodes do.
+  - The window shows what was read of it, to be put right: which text your prompt goes to and which is the negative
+    prompt (followed back from the samplers), which picture is the end frame, and its size, frames, steps, CFG and
+    LoRA strengths. **Settings to have in the chat** picks which of its settings the composer offers, any of its other
+    ones too. What isn't picked stays as it is in the workflow. The seed is the request's.
+  - It says which nodes and files are missing on which worker. A file is found in whatever folder ComfyUI has it. One
+    that is missing is downloaded when a model of the catalog uses it, or the workflow itself links to it on Hugging
+    Face (as ComfyUI's own templates do; `.safetensors` only); a LoRA of the hub's own is sent to the worker with the
+    request. Anything else is put there by hand, and node packs are installed in ComfyUI: until then the model says
+    what it lacks, and isn't run. It is looked at again every half minute.
+  - **GPU memory it needs** is only a guess, from the catalog's model it uses. Workers with less aren't offered it.
+  - Not imported: workflows that start from a video or a sound, that make only sound, text or 3D models, or that use
+    Comfy's paid API nodes. All the start images of a workflow with several are the one attached. Your LoRAs aren't
+    added on top of a workflow's own, and it isn't offered in the timeline.
+  - The editor's format needs a ComfyUI that has the workflow's nodes to be read; Export (API) doesn't.
+  - **Remove** on its card takes it away, with the files that were downloaded for it. A hub keeps the list for its
+    workers (`workflow_models.json` in its data folder). `flowmodels.py`, `convert.py` and `flowmodel.js` do it.
 - **Switching model** is picking another card. The rig lets go of the last model's memory first, so the first request
   on a new model takes longer while it loads.
 - The page also links ComfyUI's own editor, for building or changing workflows by hand, and shows
@@ -1046,7 +1087,7 @@ The miner ships ready-made API workflows (`comfyui-hive/workflows/`) and `comfyu
    Models sharing a task
    name it once in `tasks` and refer to it with `like`.
 3. `python tools/build.py --templates <templates folder> --object-info <object_info.json>` converts the templates
-   (`tools/convert.py` expands their subgraphs into the API format), works out which files each workflow loads and their
+   (`comfyui-hive/convert.py` expands their subgraphs into the API format), works out which files each workflow loads and their
    sizes on Hugging Face.
 4. `python tools/check.py --comfy http://<that ComfyUI> --models <its models folder> --inputs <its input folder>` sends
    every model, task and build to that ComfyUI, which checks each node, input and file name, and says what it refuses.
