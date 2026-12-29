@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.96.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.97.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -442,21 +442,56 @@ tried yet: the whole installation on a real one.
   - **LoRA gallery:** pictures and videos people made with LoRAs, from Civitai, each with how it was made. It is a view of
     its own, opened from the menu, from **Gallery** at the top of **LoRAs**, or for one LoRA alone from **See its
     gallery** on its card and in the search's window. It is filtered by the LoRA (the box offers your own first, then
-    the site's), by model, images or videos, order, period and **Mature**, as in the search.
+    the site's), by model, images or videos, order, period and **Mature**, as in the search. It starts as the site's own
+    pages do: with the most reactions of the week, and for one LoRA of all time and of its first version. The box beside
+    the LoRA's name picks another version or all of them, read as one list in the order chosen (of a LoRA with more than
+    12 versions, the 12 downloaded most). The site groups pictures by post and puts those the LoRA's maker pinned first,
+    which this doesn't.
+    - **Which user?** lists what one user of the site put there, with the LoRA picked or, with none picked, everything
+      of theirs: of all time and without a LoRA too, until you set that otherwise. The box offers who is in the list
+      now and the users the site finds, which are only those who published models; any other name is typed whole. The
+      name in a picture's recipe does the same. Each filter that is on is taken off by its ×.
     - A picture opens its prompt, negative prompt and settings, and the model and LoRAs it was made with, their strengths
       beside them. So do the example pictures in the search's window and under **LoRAs**. Each part that isn't here has a
       **Download**, and one for all the LoRAs or for everything is at the foot, with how much that is. A model is added
       like one found on Civitai, so by an admin only, and has to be made from one of this studio's; a part of a model
       the studio doesn't have can't be downloaded, and is said to be so. What the site doesn't know is listed by name.
+    - The LoRAs are those the site counts the picture to, those its data and prompt name, and those the ComfyUI workflow
+      in its data loads (not the ones switched off in it). One known by its file's name alone is looked for on the site,
+      and taken when a file there is called exactly so, which its line says.
+    - **Workflow** is there when the picture came with the ComfyUI workflow it was made with. **Open in the ComfyUI
+      editor** (an admin's, as the editor is) opens it there in a tab of its own; nothing runs until you press Run. On a
+      hub the box over it picks the worker. It says which of the workflow's nodes and files that ComfyUI doesn't have;
+      files it has in another folder are set to where they are as it opens. Node packs aren't installed from here, and
+      the pictures the workflow starts from aren't with it. Where it starts from one, **Open it with its first frame as
+      the input image** puts the first frame of the video in its place (on unless you turn it off), or, of an image,
+      **the picture** itself (off until you tick it). **Download** and **Copy** give the workflow itself, to
+      anyone, for any ComfyUI, and **What it uses** lists its nodes, by their packs, and its files.
     - **Start a chat** opens a new chat with the prompt, the model and the LoRAs at their strengths set, ready to send;
+      **With its first frame as the input image** (of a video; on for a model that starts from an image) attaches the
+      first frame of the video, which is what it was made from or nearly: Civitai doesn't have the image itself. Of an
+      image, **With the picture as the input image** makes it anew from the picture, or edits it, with a model that can.
       **With its size, steps and CFG** sets those too, except the steps and CFG of a model with a speed-up. What isn't
       here is left out, and where the picture's model isn't, the one it was made from stands in. A LoRA of a model built
       alike (SDXL, Pony, Illustrious) gets files for the chat's model too, as **+ Model** does; one of another kind is
       left out.
     - **From a chat:** **Gallery** in the LoRA picker (**+ LoRA**) opens it for that chat, at its model. **Set up in this
       chat** then puts all of it in that chat's input as its next request, unsent; **Undo** brings back what was there.
-    - Many pictures have their prompt hidden by who made them, and some name no model or LoRAs: the site gives no more of
-      them. The rig or hub asks the site (`loragallery.py`, `loragallery.js`).
+    - Many pictures have their prompt hidden by who made them, and of many, videos above all, the site doesn't tell
+      other programs which LoRAs they were made with: those their maker added by hand. With the studio's Civitai API
+      key the site gives its whole list, as it shows it to that account, strengths and all: the rig or hub asks for
+      each recipe opened, by whomever, and only reads. The key has to be one that may view images and posts (Media);
+      the recipe says so when it isn't. That way of asking isn't of Civitai's documented API and may stop working.
+      Without it they are looked for once a recipe is open: the likely ones' own galleries are asked whether the
+      picture is in them (those of its maker's other pictures first, then yours, then the ones downloaded most for its
+      model), 120 at a time, and **Look through more** goes on. One found so says that it is in its gallery; its
+      strength isn't told.
+    - **Its page lists one that isn't here?** under the LoRAs takes the rest: Civitai shows its whole list to who is
+      signed in there. Copy what is under **Resources used** on the picture's page and paste it into the box: each
+      LoRA is added at its strength, to be downloaded or set up like the others. A LoRA's address does too. This
+      browser keeps what was added, for the last 200 pictures, until **Remove**. When the site doesn't answer for a
+      part just now, it says that too, with **Ask again**. The rig or hub asks the site (`loragallery.py`,
+      `loragallery.js`).
   - **Adding one:** drop a `.safetensors` file on the chat or choose it in the LoRAs box; it uploads into the rig's
     `models/loras` folder with a progress bar and can be cancelled. 8 GB at most each, `.safetensors` only, and
     the name keeps only letters, digits, spaces and `. _ - + ( )`. A file copied into that folder by hand (in a
