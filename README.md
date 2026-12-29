@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.98.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.99.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -451,6 +451,11 @@ tried yet: the whole installation on a real one.
     the LoRA's name picks another version or all of them, read as one list in the order chosen (of a LoRA with more than
     12 versions, the 12 downloaded most). The site groups pictures by post and puts those the LoRA's maker pinned first,
     which this doesn't.
+    - **One model's** list has what was made with the models made from it too, and with the site's variants of it
+      (SDXL Lightning, MiniMax H3 Image). The site often lists a video as of the image model its first picture was made
+      with: of a model that makes videos, the lists of the six models made from it that are used most are read as well,
+      where such videos are found. **Made with LoRAs** is off there to begin with, as it is in a user's list: it leaves
+      out what the site doesn't say the LoRAs of, which is most videos.
     - **Ratings:** each picture has the star, the thumbs up and the thumbs down an output has, one at most: over its tile
       with a mouse, and at the top of its recipe (1 thumbs down, 2 star, 3 thumbs up), which is where a finger gives
       them; a tile shows the one it has. **Any rating** over the gallery lists the **Favorites**, those **Liked**,
@@ -484,6 +489,14 @@ tried yet: the whole installation on a real one.
       the input image** puts the first frame of the video in its place (on unless you turn it off), or, of an image,
       **the picture** itself (off until you tick it). **Download** and **Copy** give the workflow itself, to
       anyone, for any ComfyUI, and **What it uses** lists its nodes, by their packs, and its files.
+    - A LoRA it uses that you have is ticked there, under whatever name it is kept (the site's number behind it, other
+      spaces and dashes). A hub's LoRAs go to a worker only once a request there needs them: one that isn't on the
+      worker yet says **on the hub**. **Use as a model in the chat** sends it along by itself; for the editor, **Send
+      them to** the worker does.
+    - A workflow published on Civitai that the site says the picture was made with is there too, with the same buttons.
+      Its file is fetched as the picture is opened (one over 2 MB when you press **Fetch it**), and taken out of its zip.
+      Where there are several, in one zip or with the picture's own, **Which** picks one. It is as its maker published
+      it, so the prompt, LoRAs and settings in it aren't the picture's. Many need the studio's Civitai API key.
     - **Start a chat** opens a new chat with the prompt, the model and the LoRAs at their strengths set, ready to send;
       **With its first frame as the input image** (of a video; on for a model that starts from an image) attaches the
       first frame of the video, which is what it was made from or nearly: Civitai doesn't have the image itself. Of an
