@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.99.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.100.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -305,7 +305,8 @@ tried yet: the whole installation on a real one.
   SD 1.5, SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL, Z-Image Turbo or Base, or MOSS-Image. A model picked there shows its versions, one of which is
   added, by **Add and download** or by **Only add**, which leaves the download to its card under **Models**. It is then
   a model like the others, run by the workflows and settings of the model it was made from, and taking that model's
-  LoRAs. **Remove** on its card takes it and its file away again. Models the site marks as mature are listed only when
+  LoRAs. **Remove** on its card takes it and its file away again, as does **Remove** beside its version in the search,
+  where a model of it is marked **✓ added**. Models the site marks as mature are listed only when
   **Mature** isn't "hidden", and many downloads need the Civitai API key, the same one as the LoRAs'. The head of a
   file is read before it is added: one that wouldn't run (no VAE or text encoder in it, an inpainting model, another
   shape) is refused with why, and only `.safetensors` files can be added, in any precision ComfyUI reads: GGUF files
@@ -497,6 +498,10 @@ tried yet: the whole installation on a real one.
       Its file is fetched as the picture is opened (one over 2 MB when you press **Fetch it**), and taken out of its zip.
       Where there are several, in one zip or with the picture's own, **Which** picks one. It is as its maker published
       it, so the prompt, LoRAs and settings in it aren't the picture's. Many need the studio's Civitai API key.
+    - A LoRA that only makes the model quicker (Lightning, a 4-step turbo) is left out of the downloads and of the chat
+      where the model has a **Speed-up** setting of its own (Wan 2.2 14B, MiniMax H3), as it would come on top of that.
+      It is told by its name and its page's tags on the site, and named under the LoRAs, where **Use it anyway** puts it
+      back for that picture.
     - **Start a chat** opens a new chat with the prompt, the model and the LoRAs at their strengths set, ready to send;
       **With its first frame as the input image** (of a video; on for a model that starts from an image) attaches the
       first frame of the video, which is what it was made from or nearly: Civitai doesn't have the image itself. Of an
@@ -549,7 +554,8 @@ tried yet: the whole installation on a real one.
   - Not imported: workflows that start from a video or a sound, that make only sound, text or 3D models, or that use
     Comfy's paid API nodes. All the start images of a workflow with several are the one attached. Your LoRAs aren't
     added on top of a workflow's own, and it isn't offered in the timeline.
-  - The editor's format needs a ComfyUI that has the workflow's nodes to be read; Export (API) doesn't.
+  - The editor's format needs a ComfyUI that has the workflow's nodes to be read; Export (API) doesn't. One that is
+    starting is waited for, up to 75 seconds.
   - **Remove** on its card takes it away, with the files that were downloaded for it. A hub keeps the list for its
     workers (`workflow_models.json` in its data folder). `flowmodels.py`, `convert.py` and `flowmodel.js` do it.
 - **Switching model** is picking another card. The rig lets go of the last model's memory first, so the first request
@@ -676,7 +682,7 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 
 | Model | Makes | 4090 (24 GB) | 5090 (32 GB) | Download | Notes |
 |---|---|---|---|---|---|
-| Wan 2.2 14B | text/image to video, 16 fps | fp8 | fp8 | 64 GB | Both experts and the 4-step speed-up LoRAs, for both tasks, its **Optimization** fold (closed until opened) has three presets, **Full quality**, **Balanced** (try first) and **Fastest** (as it starts), and sliders for each half's speed-up, steps and CFG. Up to 10 seconds (trained on 5: past that the composer warns that detail can be lost). Takes your LoRAs |
+| Wan 2.2 14B | text/image to video, 16 fps | fp8 | fp8 | 64 GB | Both experts and the 4-step speed-up LoRAs, for both tasks, its **Optimization** fold (closed until opened) has three presets, **Full quality**, **Balanced** (try first) and **Fastest** (as it starts), and sliders for each half's speed-up, steps and CFG. The fold also names the speed-up LoRA (Lightning), which has versions: **Download** gets a newer one from Hugging Face, **Use here** makes the chat's requests with it, and **Make default** those that name none. Up to 10 seconds (trained on 5: past that the composer warns that detail can be lost). Takes your LoRAs |
 | Wan 2.2 5B | text/image to video, 720p 24 fps | fp16 | fp16 | 17 GB | Takes your LoRAs |
 | HunyuanVideo 1.5 | text/image to video, 720p 24 fps | fp16 run as fp8 | fp16 | 43 GB | Takes your LoRAs |
 | LTX-2.5 | text/image to video with sound | not offered | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
