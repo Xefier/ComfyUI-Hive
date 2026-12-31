@@ -13,7 +13,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 here=$(pwd)
 program=${XEFIER_COMFYUI:-../../../xefier-comfyui}
 target=$(cd "${1:-.}" && pwd)
-parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py comfyui-hive/cleanup.py comfyui-hive/page.html comfyui-hive/catalog.json comfyui-hive/workflows
+parts=(comfyui-hive/page.py comfyui-hive/trainer.py comfyui-hive/rigtools.py comfyui-hive/cleanup.py comfyui-hive/comfy_memory.py comfyui-hive/page.html comfyui-hive/catalog.json comfyui-hive/workflows
        # The timeline editor, in files of its own, and the code Continue's stitching shares with its export
        comfyui-hive/timeline.py comfyui-hive/timeline.js comfyui-hive/timeline-track.js comfyui-hive/timeline-play.js comfyui-hive/timeline-phone.js comfyui-hive/timeline.css
        comfyui-hive/dock.js comfyui-hive/dock.css
