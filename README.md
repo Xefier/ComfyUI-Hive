@@ -10,7 +10,7 @@ nothing of it runs or holds GPU memory.
 
 ## Flight sheet
 
-One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.100.tar.gz` somewhere the rigs can
+One flight sheet for every rig: no model is chosen in it. Host `comfyui-hive-v1.101.tar.gz` somewhere the rigs can
 download it (a GitHub release), then make a flight sheet with miner **Custom**:
 
 - **Miner name:** `comfyui-hive`
@@ -312,7 +312,8 @@ tried yet: the whole installation on a real one.
   shape) is refused with why, and only `.safetensors` files can be added, in any precision ComfyUI reads: GGUF files
   can't. One made from MiniMax H3 whose name says turbo starts at its own steps with the speed-up LoRA off, and one of
   the kind made for reference pictures (ref2va) says that it may follow a start or end image less closely. LTX-2.5's
-  are checked against LTX-2.5's own file, which needs the Hugging Face token. None can be made from Wan 2.2 14B here,
+  are checked against LTX-2.5's own file, which needs the Hugging Face token. One is offered on the cards that hold its
+  file and 2 GB for its steps, but on none smaller than any build of the model it was made from. None can be made from Wan 2.2 14B here,
   which is two models that work together.
 - **Image to image** (SDXL 1.0, Pony Diffusion V6 XL, Illustrious XL, SD 1.5 and Z-Image Turbo): attach a picture and describe in the
   prompt the whole picture to make of it ("a watercolour of a red cottage in a meadow"), not the change. It is scaled
@@ -502,7 +503,12 @@ tried yet: the whole installation on a real one.
       where the model has a **Speed-up** setting of its own (Wan 2.2 14B, MiniMax H3), as it would come on top of that.
       It is told by its name and its page's tags on the site, and named under the LoRAs, where **Use it anyway** puts it
       back for that picture.
-    - **Start a chat** opens a new chat with the prompt, the model and the LoRAs at their strengths set, ready to send;
+    - **Start a chat** opens a new chat in a new tab, with the prompt, the model and the LoRAs at their strengths set,
+      ready to send; the gallery stays as it is in its own tab (where the browser blocks the new one, the chat opens in
+      place of the gallery). The sound and music of a MiniMax H3 prompt go to the chat's **Sound** and **Music** boxes. A
+      prompt that says times (`At 00:04.000, ...`) can be split into clips, by a checkbox: a sequence with a prompt for
+      each part, each starting from the last frame of the one before, stitched at the end. A LoRA whose strength isn't
+      told starts at what others usually use it at, where enough of them say it;
       **With its first frame as the input image** (of a video; on for a model that starts from an image) attaches the
       first frame of the video, which is what it was made from or nearly: Civitai doesn't have the image itself. Of an
       image, **With the picture as the input image** makes it anew from the picture, or edits it, with a model that can.
@@ -550,7 +556,7 @@ tried yet: the whole installation on a real one.
     Face (as ComfyUI's own templates do; `.safetensors` only); a LoRA of the hub's own is sent to the worker with the
     request. Anything else is put there by hand, and node packs are installed in ComfyUI: until then the model says
     what it lacks, and isn't run. It is looked at again every half minute.
-  - **GPU memory it needs** is only a guess, from the catalog's model it uses. Workers with less aren't offered it.
+  - **GPU memory it needs** is only a guess, from the size of the catalog's model it uses. Workers with less aren't offered it.
   - Not imported: workflows that start from a video or a sound, that make only sound, text or 3D models, or that use
     Comfy's paid API nodes. All the start images of a workflow with several are the one attached. Your LoRAs aren't
     added on top of a workflow's own, and it isn't offered in the timeline.
@@ -685,7 +691,7 @@ pulling a client change, new sessions pick it up; after moving the clone, run `a
 | Wan 2.2 14B | text/image to video, 16 fps | fp8 | fp8 | 64 GB | Both experts and the 4-step speed-up LoRAs, for both tasks, its **Optimization** fold (closed until opened) has three presets, **Full quality**, **Balanced** (try first) and **Fastest** (as it starts), and sliders for each half's speed-up, steps and CFG. The fold also names the speed-up LoRA (Lightning), which has versions: **Download** gets a newer one from Hugging Face, **Use here** makes the chat's requests with it, and **Make default** those that name none. Up to 10 seconds (trained on 5: past that the composer warns that detail can be lost). Takes your LoRAs |
 | Wan 2.2 5B | text/image to video, 720p 24 fps | fp16 | fp16 | 17 GB | Takes your LoRAs |
 | HunyuanVideo 1.5 | text/image to video, 720p 24 fps | fp16 run as fp8 | fp16 | 43 GB | Takes your LoRAs |
-| LTX-2.5 | text/image to video with sound | not offered | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
+| LTX-2.5 | text/image to video with sound | int8 | int8 | 42 GB | Gated: accept the license at [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and give the account's token. Free for organisations under $10M yearly revenue. Takes your LoRAs |
 | MiniMax H3 | text/image to video with sound, text to image | pruned w6a8 | pruned int8 | 39 / 44 GB | Commercial use of what it makes needs a MiniMax license (sold through Comfy). Its videos take your LoRAs, have a Width and Height from the start frame, and a prompt laid out as MiniMax's guide has it (+ Shot, Sound and Music boxes); under 4 seconds the composer warns in amber. Their **Optimization** fold has the presets **Full quality** (20 steps), **Balanced** (its speed-up LoRA at 8 steps, try first) and **Fastest** (at 6, as it starts), and sliders for the speed-up and the steps |
 | Sulphur 3 | text/image to video with sound, text to image | w4a8 | int8 | 35 / 44 GB (11 / 20 GB with MiniMax H3 there) | MiniMax H3 trained further by [SulphurAI](https://huggingface.co/SulphurAI/Sulphur-3) without H3's limits on what it shows. Used as H3 is: the same workflows, presets, prompt form, text encoder, VAEs and license, and it takes H3's LoRAs. The w4a8 build is SulphurAI's, the int8 one [n3k0d3v's](https://huggingface.co/n3k0d3v/Sulphur3-INT8-ConvRot). Not yet run on these cards |
 | Z-Image Turbo | text to image; image to image | bf16 | bf16 | 19 GB | Takes your LoRAs |
